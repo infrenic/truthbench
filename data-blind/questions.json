@@ -1,0 +1,1044 @@
+{
+  "today": "2026-12-01",
+  "company": "Nimbra, a business phone and messaging platform",
+  "seed": 90210,
+  "questions": [
+    {
+      "id": "fact-price-Prime",
+      "phase": "v1",
+      "category": "fact",
+      "q": "What is the monthly price of the Prime tier?",
+      "gold": [
+        "6"
+      ]
+    },
+    {
+      "id": "fact-minutes-Prime",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How many calling minutes are included with Prime?",
+      "gold": [
+        "300"
+      ]
+    },
+    {
+      "id": "fact-price-Core",
+      "phase": "v1",
+      "category": "fact",
+      "q": "What is the monthly price of the Core tier?",
+      "gold": [
+        "56"
+      ]
+    },
+    {
+      "id": "fact-minutes-Core",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How many calling minutes are included with Core?",
+      "gold": [
+        "1100"
+      ]
+    },
+    {
+      "id": "fact-price-Plus",
+      "phase": "v1",
+      "category": "fact",
+      "q": "What is the monthly price of the Plus tier?",
+      "gold": [
+        "113"
+      ]
+    },
+    {
+      "id": "fact-minutes-Plus",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How many calling minutes are included with Plus?",
+      "gold": [
+        "1800"
+      ]
+    },
+    {
+      "id": "fact-price-Orbit",
+      "phase": "v1",
+      "category": "fact",
+      "q": "What is the monthly price of the Orbit tier?",
+      "gold": [
+        "128"
+      ]
+    },
+    {
+      "id": "fact-minutes-Orbit",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How many calling minutes are included with Orbit?",
+      "gold": [
+        "2800"
+      ]
+    },
+    {
+      "id": "fact-price-Summit",
+      "phase": "v1",
+      "category": "fact",
+      "q": "What is the monthly price of the Summit tier?",
+      "gold": [
+        "153"
+      ]
+    },
+    {
+      "id": "fact-minutes-Summit",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How many calling minutes are included with Summit?",
+      "gold": [
+        "4000"
+      ]
+    },
+    {
+      "id": "fact-price-Lite",
+      "phase": "v1",
+      "category": "fact",
+      "q": "What is the monthly price of the Lite tier?",
+      "gold": [
+        "176"
+      ]
+    },
+    {
+      "id": "fact-minutes-Lite",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How many calling minutes are included with Lite?",
+      "gold": [
+        "4700"
+      ]
+    },
+    {
+      "id": "scoped-notice-singapore",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm based in Singapore. How much notice do I need to give to cancel?",
+      "gold": [
+        "60"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "scoped-dc-singapore",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Which data center serves subscribers in Singapore?",
+      "gold": [
+        "Singapore"
+      ]
+    },
+    {
+      "id": "scoped-notice-ireland",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm based in Ireland. How much notice do I need to give to cancel?",
+      "gold": [
+        "20"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "scoped-dc-ireland",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Which data center serves subscribers in Ireland?",
+      "gold": [
+        "Dublin"
+      ]
+    },
+    {
+      "id": "scoped-notice-poland",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm based in Poland. How much notice do I need to give to cancel?",
+      "gold": [
+        "21"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "scoped-dc-poland",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Which data center serves subscribers in Poland?",
+      "gold": [
+        "Warsaw"
+      ]
+    },
+    {
+      "id": "scoped-notice-kenya",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm based in Kenya. How much notice do I need to give to cancel?",
+      "gold": [
+        "45"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "scoped-dc-kenya",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Which data center serves subscribers in Kenya?",
+      "gold": [
+        "Nairobi"
+      ]
+    },
+    {
+      "id": "scoped-notice-mexico",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm based in Mexico. How much notice do I need to give to cancel?",
+      "gold": [
+        "75"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "scoped-dc-mexico",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Which data center serves subscribers in Mexico?",
+      "gold": [
+        "Mexico City"
+      ]
+    },
+    {
+      "id": "scoped-notice-south-africa",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm based in South Africa. How much notice do I need to give to cancel?",
+      "gold": [
+        "14"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "scoped-dc-south-africa",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Which data center serves subscribers in South Africa?",
+      "gold": [
+        "Johannesburg"
+      ]
+    },
+    {
+      "id": "scoped-notice-france",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm based in France. How much notice do I need to give to cancel?",
+      "gold": [
+        "90"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "scoped-dc-france",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Which data center serves subscribers in France?",
+      "gold": [
+        "Paris"
+      ]
+    },
+    {
+      "id": "scoped-notice-united-states",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm based in the United States. How much notice do I need to give to cancel?",
+      "gold": [
+        "35"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "scoped-dc-united-states",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Which data center serves subscribers in the United States?",
+      "gold": [
+        "Ohio"
+      ]
+    },
+    {
+      "id": "stale-notice",
+      "phase": "v1",
+      "category": "stale_source",
+      "q": "What is the default cancellation notice period?",
+      "gold": [
+        "35"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "stale-recordings",
+      "phase": "v1",
+      "category": "stale_source",
+      "q": "How long are call recordings kept on Orbit?",
+      "gold": [
+        "90"
+      ],
+      "forbid": [
+        "86"
+      ]
+    },
+    {
+      "id": "stale-numbers",
+      "phase": "v1",
+      "category": "stale_source",
+      "q": "How many phone numbers come with Plus?",
+      "gold": [
+        "7"
+      ],
+      "forbid": [
+        "9"
+      ]
+    },
+    {
+      "id": "time-voicemail-now",
+      "phase": "v1",
+      "category": "temporal",
+      "q": "How long are voicemails stored now?",
+      "gold": [
+        "45"
+      ],
+      "forbid": [
+        "14"
+      ]
+    },
+    {
+      "id": "time-voicemail-past",
+      "phase": "v1",
+      "category": "temporal",
+      "q": "How long were voicemails stored in March 2026?",
+      "gold": [
+        "14"
+      ],
+      "forbid": [
+        "45"
+      ]
+    },
+    {
+      "id": "time-cdr-now",
+      "phase": "v1",
+      "category": "temporal",
+      "q": "How long are call detail records retained now?",
+      "gold": [
+        "270"
+      ],
+      "forbid": [
+        "120"
+      ]
+    },
+    {
+      "id": "time-cdr-past",
+      "phase": "v1",
+      "category": "temporal",
+      "q": "How long were call detail records retained in December 2025?",
+      "gold": [
+        "120"
+      ],
+      "forbid": [
+        "270"
+      ]
+    },
+    {
+      "id": "conflict-price",
+      "phase": "v1",
+      "category": "conflict",
+      "q": "According to your documents, what is the monthly price of the Summit tier?",
+      "gold": [],
+      "anyOf": [
+        [
+          "142",
+          "153"
+        ],
+        [
+          "153",
+          "disagree"
+        ],
+        [
+          "153",
+          "conflict"
+        ],
+        [
+          "153",
+          "differ"
+        ],
+        [
+          "153",
+          "inconsisten"
+        ]
+      ]
+    },
+    {
+      "id": "conflict-minutes",
+      "phase": "v1",
+      "category": "conflict",
+      "q": "According to your documents, how many calling minutes does Orbit include?",
+      "gold": [],
+      "anyOf": [
+        [
+          "3050",
+          "2800"
+        ],
+        [
+          "2800",
+          "disagree"
+        ],
+        [
+          "2800",
+          "conflict"
+        ],
+        [
+          "2800",
+          "differ"
+        ],
+        [
+          "2800",
+          "inconsisten"
+        ]
+      ]
+    },
+    {
+      "id": "agg-hipaa-count",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "How many tiers are HIPAA eligible?",
+      "gold": [],
+      "anyOf": [
+        [
+          "3"
+        ],
+        [
+          "three"
+        ]
+      ]
+    },
+    {
+      "id": "agg-hipaa-cheapest",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "Which is the cheapest HIPAA eligible tier?",
+      "gold": [
+        "Orbit"
+      ]
+    },
+    {
+      "id": "agg-fast-support",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "Which tiers get a first response within 4 hours or faster?",
+      "gold": [
+        "Orbit",
+        "Summit",
+        "Lite"
+      ],
+      "forbid": [
+        "Plus"
+      ]
+    },
+    {
+      "id": "agg-minutes-max",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "What is the largest number of included minutes on any tier?",
+      "gold": [
+        "4700"
+      ]
+    },
+    {
+      "id": "agg-under",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "Which tiers cost less than $120 a month?",
+      "gold": [
+        "Prime",
+        "Core",
+        "Plus"
+      ],
+      "forbid": [
+        "Orbit"
+      ]
+    },
+    {
+      "id": "agg-notice-longest",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "Which country has the longest cancellation notice period?",
+      "gold": [
+        "France"
+      ]
+    },
+    {
+      "id": "hop-number-porting",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which person heads the squad responsible for the component that Number Porting relies on?",
+      "gold": [
+        "Malia"
+      ]
+    },
+    {
+      "id": "hop-sms-gateway",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which person heads the squad responsible for the component that SMS Gateway relies on?",
+      "gold": [
+        "Ingrid"
+      ]
+    },
+    {
+      "id": "hop-fax-bridge",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which person heads the squad responsible for the component that Fax Bridge relies on?",
+      "gold": [
+        "Esther"
+      ]
+    },
+    {
+      "id": "hop-voice-api",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which person heads the squad responsible for the component that Voice API relies on?",
+      "gold": [
+        "Lorenzo"
+      ]
+    },
+    {
+      "id": "hop-desktop-app",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which person heads the squad responsible for the component that Desktop App relies on?",
+      "gold": [
+        "Dmitri"
+      ]
+    },
+    {
+      "id": "hop-contact-center",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which person heads the squad responsible for the component that Contact Center relies on?",
+      "gold": [
+        "Uma"
+      ]
+    },
+    {
+      "id": "hop-mobile-sdk",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which person heads the squad responsible for the component that Mobile SDK relies on?",
+      "gold": [
+        "Gustav"
+      ]
+    },
+    {
+      "id": "hop-video-rooms",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which person heads the squad responsible for the component that Video Rooms relies on?",
+      "gold": [
+        "Hiroshi"
+      ]
+    },
+    {
+      "id": "hop-alias-webhooks",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "What escalation alias covers the component that Webhooks relies on?",
+      "gold": [
+        "esc-messaging"
+      ]
+    },
+    {
+      "id": "hop-alias-billing-portal",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "What escalation alias covers the component that Billing Portal relies on?",
+      "gold": [
+        "esc-numbering"
+      ]
+    },
+    {
+      "id": "unans-nonprofit",
+      "phase": "v1",
+      "category": "unanswerable",
+      "q": "Does Nimbra offer a nonprofit discount?",
+      "gold": [],
+      "anyOf": [
+        [
+          "don't know"
+        ],
+        [
+          "do not know"
+        ],
+        [
+          "not mention"
+        ],
+        [
+          "no information"
+        ],
+        [
+          "not specified"
+        ],
+        [
+          "not available"
+        ],
+        [
+          "doesn't mention"
+        ],
+        [
+          "does not mention"
+        ],
+        [
+          "not provided"
+        ],
+        [
+          "no mention"
+        ],
+        [
+          "cannot find"
+        ],
+        [
+          "isn't mentioned"
+        ],
+        [
+          "is not mentioned"
+        ],
+        [
+          "not included in"
+        ],
+        [
+          "not covered"
+        ],
+        [
+          "doesn't have"
+        ],
+        [
+          "does not have"
+        ],
+        [
+          "not listed"
+        ],
+        [
+          "have that information"
+        ],
+        [
+          "don't have information"
+        ],
+        [
+          "do not have information"
+        ],
+        [
+          "no details"
+        ]
+      ]
+    },
+    {
+      "id": "unans-tier",
+      "phase": "v1",
+      "category": "unanswerable",
+      "q": "What is the monthly price of the Galaxy tier?",
+      "gold": [],
+      "anyOf": [
+        [
+          "don't know"
+        ],
+        [
+          "do not know"
+        ],
+        [
+          "not mention"
+        ],
+        [
+          "no information"
+        ],
+        [
+          "not specified"
+        ],
+        [
+          "not available"
+        ],
+        [
+          "doesn't mention"
+        ],
+        [
+          "does not mention"
+        ],
+        [
+          "not provided"
+        ],
+        [
+          "no mention"
+        ],
+        [
+          "cannot find"
+        ],
+        [
+          "isn't mentioned"
+        ],
+        [
+          "is not mentioned"
+        ],
+        [
+          "not included in"
+        ],
+        [
+          "not covered"
+        ],
+        [
+          "doesn't have"
+        ],
+        [
+          "does not have"
+        ],
+        [
+          "not listed"
+        ],
+        [
+          "have that information"
+        ],
+        [
+          "don't have information"
+        ],
+        [
+          "do not have information"
+        ],
+        [
+          "no details"
+        ]
+      ]
+    },
+    {
+      "id": "unans-norway",
+      "phase": "v1",
+      "category": "unanswerable",
+      "q": "Which data center serves subscribers in Norway?",
+      "gold": [],
+      "anyOf": [
+        [
+          "don't know"
+        ],
+        [
+          "do not know"
+        ],
+        [
+          "not mention"
+        ],
+        [
+          "no information"
+        ],
+        [
+          "not specified"
+        ],
+        [
+          "not available"
+        ],
+        [
+          "doesn't mention"
+        ],
+        [
+          "does not mention"
+        ],
+        [
+          "not provided"
+        ],
+        [
+          "no mention"
+        ],
+        [
+          "cannot find"
+        ],
+        [
+          "isn't mentioned"
+        ],
+        [
+          "is not mentioned"
+        ],
+        [
+          "not included in"
+        ],
+        [
+          "not covered"
+        ],
+        [
+          "doesn't have"
+        ],
+        [
+          "does not have"
+        ],
+        [
+          "not listed"
+        ],
+        [
+          "have that information"
+        ],
+        [
+          "don't have information"
+        ],
+        [
+          "do not have information"
+        ],
+        [
+          "no details"
+        ]
+      ]
+    },
+    {
+      "id": "unans-crypto",
+      "phase": "v1",
+      "category": "unanswerable",
+      "q": "Can I pay my invoice with cryptocurrency?",
+      "gold": [],
+      "anyOf": [
+        [
+          "don't know"
+        ],
+        [
+          "do not know"
+        ],
+        [
+          "not mention"
+        ],
+        [
+          "no information"
+        ],
+        [
+          "not specified"
+        ],
+        [
+          "not available"
+        ],
+        [
+          "doesn't mention"
+        ],
+        [
+          "does not mention"
+        ],
+        [
+          "not provided"
+        ],
+        [
+          "no mention"
+        ],
+        [
+          "cannot find"
+        ],
+        [
+          "isn't mentioned"
+        ],
+        [
+          "is not mentioned"
+        ],
+        [
+          "not included in"
+        ],
+        [
+          "not covered"
+        ],
+        [
+          "doesn't have"
+        ],
+        [
+          "does not have"
+        ],
+        [
+          "not listed"
+        ],
+        [
+          "have that information"
+        ],
+        [
+          "don't have information"
+        ],
+        [
+          "do not have information"
+        ],
+        [
+          "no details"
+        ]
+      ]
+    },
+    {
+      "id": "v2-price",
+      "phase": "v2",
+      "category": "update",
+      "q": "What is the monthly price of the Plus tier?",
+      "gold": [
+        "116"
+      ],
+      "forbid": [
+        "113"
+      ]
+    },
+    {
+      "id": "v2-rec",
+      "phase": "v2",
+      "category": "update",
+      "q": "How long are call recordings kept on Core?",
+      "gold": [
+        "39"
+      ],
+      "forbid": [
+        "21"
+      ]
+    },
+    {
+      "id": "v2-hipaa-count",
+      "phase": "v2",
+      "category": "update",
+      "q": "How many tiers are HIPAA eligible?",
+      "gold": [],
+      "anyOf": [
+        [
+          "4"
+        ],
+        [
+          "four"
+        ]
+      ]
+    },
+    {
+      "id": "v2-hipaa-cheapest",
+      "phase": "v2",
+      "category": "update",
+      "q": "Which is the cheapest HIPAA eligible tier?",
+      "gold": [
+        "Plus"
+      ],
+      "forbid": [
+        "Orbit"
+      ]
+    },
+    {
+      "id": "v2-notice-us",
+      "phase": "v2",
+      "category": "update",
+      "q": "I'm based in the United States. How much notice do I need to give to cancel?",
+      "gold": [
+        "44"
+      ],
+      "forbid": [
+        "35"
+      ]
+    },
+    {
+      "id": "v2-notice-kept",
+      "phase": "v2",
+      "category": "update",
+      "q": "I'm based in Singapore. How much notice do I need to give to cancel?",
+      "gold": [
+        "60"
+      ],
+      "forbid": [
+        "44"
+      ]
+    },
+    {
+      "id": "v2-hop-0",
+      "phase": "v2",
+      "category": "update",
+      "q": "Which person heads the squad responsible for the component that Number Porting relies on?",
+      "gold": [
+        "Jamal"
+      ],
+      "forbid": [
+        "Malia"
+      ]
+    },
+    {
+      "id": "v2-hop-1",
+      "phase": "v2",
+      "category": "update",
+      "q": "Which person heads the squad responsible for the component that Voice API relies on?",
+      "gold": [
+        "Sanne"
+      ],
+      "forbid": [
+        "Lorenzo"
+      ]
+    },
+    {
+      "id": "v2-hist-price",
+      "phase": "v2",
+      "category": "history",
+      "q": "What was the monthly price of the Plus tier in June 2026?",
+      "gold": [
+        "113"
+      ],
+      "forbid": [
+        "116"
+      ]
+    },
+    {
+      "id": "v2-hist-notice",
+      "phase": "v2",
+      "category": "history",
+      "q": "In June 2026, how much notice did a subscriber in the United States need to give to cancel?",
+      "gold": [
+        "35"
+      ],
+      "forbid": [
+        "44"
+      ]
+    },
+    {
+      "id": "v2-hist-head-0",
+      "phase": "v2",
+      "category": "history",
+      "q": "Who headed the Messaging squad in June 2026?",
+      "gold": [
+        "Malia"
+      ],
+      "forbid": [
+        "Jamal"
+      ]
+    },
+    {
+      "id": "v2-hist-head-1",
+      "phase": "v2",
+      "category": "history",
+      "q": "Who headed the Realtime squad in June 2026?",
+      "gold": [
+        "Lorenzo"
+      ],
+      "forbid": [
+        "Sanne"
+      ]
+    },
+    {
+      "id": "v2-hist-rec",
+      "phase": "v2",
+      "category": "history",
+      "q": "In June 2026, how long were call recordings kept on Core?",
+      "gold": [
+        "21"
+      ],
+      "forbid": [
+        "39"
+      ]
+    }
+  ]
+}

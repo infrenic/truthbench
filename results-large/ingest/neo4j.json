@@ -1,0 +1,16 @@
+{
+  "v1": {
+    "ms": 6863103,
+    "llmCalls": 399,
+    "tokensIn": 916198,
+    "tokensOut": 115083,
+    "failedDocs": 0
+  },
+  "v2": {
+    "ms": 296204,
+    "llmCalls": 12,
+    "tokensIn": 29217,
+    "tokensOut": 6669,
+    "failedDocs": 0
+  }
+}

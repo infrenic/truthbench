@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+*.out
+logs/
+baselines/*/work/
+baselines/*/run.log
+baselines/graphrag/project/input/
+baselines/graphrag/project/output/
+baselines/graphrag/project/cache/
+baselines/graphrag/project/logs/
+baselines/graphrag/project/update_output/
+.DS_Store

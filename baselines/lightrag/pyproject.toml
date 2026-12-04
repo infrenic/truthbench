@@ -1,0 +1,11 @@
+[project]
+name = "tb-lightrag"
+version = "0.1.0"
+description = "TruthBench baseline adapter"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastembed>=0.9.1",
+    "httpx>=0.29.0",
+    "lightrag-hku>=1.5.8",
+]

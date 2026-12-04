@@ -1,0 +1,16 @@
+{
+  "v1": {
+    "ms": 770631,
+    "llmCalls": 84
+  },
+  "v2_update_command": {
+    "ms": 7401,
+    "llmCalls": 1,
+    "appliedEdits": false
+  },
+  "v2": {
+    "ms": 334636,
+    "llmCalls": 26,
+    "method": "full re-index (LLM cache on)"
+  }
+}

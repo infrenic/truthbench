@@ -1,0 +1,1096 @@
+{
+  "today": "2026-12-01",
+  "questions": [
+    {
+      "id": "fact-price-Free",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much does the Free plan cost per month?",
+      "gold": [
+        "0"
+      ]
+    },
+    {
+      "id": "fact-storage-Free",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much storage does the Free plan include?",
+      "gold": [
+        "5"
+      ]
+    },
+    {
+      "id": "fact-price-Starter",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much does the Starter plan cost per month?",
+      "gold": [
+        "9"
+      ]
+    },
+    {
+      "id": "fact-storage-Starter",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much storage does the Starter plan include?",
+      "gold": [
+        "100"
+      ]
+    },
+    {
+      "id": "fact-price-Basic",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much does the Basic plan cost per month?",
+      "gold": [
+        "15"
+      ]
+    },
+    {
+      "id": "fact-storage-Basic",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much storage does the Basic plan include?",
+      "gold": [
+        "250"
+      ]
+    },
+    {
+      "id": "fact-price-Team",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much does the Team plan cost per month?",
+      "gold": [
+        "29"
+      ]
+    },
+    {
+      "id": "fact-storage-Team",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much storage does the Team plan include?",
+      "gold": [
+        "500"
+      ]
+    },
+    {
+      "id": "fact-price-Growth",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much does the Growth plan cost per month?",
+      "gold": [
+        "39"
+      ]
+    },
+    {
+      "id": "fact-storage-Growth",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much storage does the Growth plan include?",
+      "gold": [
+        "1"
+      ]
+    },
+    {
+      "id": "fact-price-Business",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much does the Business plan cost per month?",
+      "gold": [
+        "59"
+      ]
+    },
+    {
+      "id": "fact-storage-Business",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much storage does the Business plan include?",
+      "gold": [
+        "2"
+      ]
+    },
+    {
+      "id": "fact-price-Scale",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much does the Scale plan cost per month?",
+      "gold": [
+        "89"
+      ]
+    },
+    {
+      "id": "fact-storage-Scale",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much storage does the Scale plan include?",
+      "gold": [
+        "5"
+      ]
+    },
+    {
+      "id": "fact-price-Enterprise",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much does the Enterprise plan cost per month?",
+      "gold": [
+        "249"
+      ]
+    },
+    {
+      "id": "fact-storage-Enterprise",
+      "phase": "v1",
+      "category": "fact",
+      "q": "How much storage does the Enterprise plan include?",
+      "gold": [
+        "20"
+      ]
+    },
+    {
+      "id": "scoped-refund-EU",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm a customer in Germany. How many days do I have to request a refund?",
+      "gold": [
+        "30"
+      ],
+      "forbid": [
+        "7"
+      ]
+    },
+    {
+      "id": "scoped-residency-EU",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Where are the files of customers in Germany stored?",
+      "gold": [
+        "Frankfurt"
+      ]
+    },
+    {
+      "id": "scoped-refund-UK",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm a customer in the United Kingdom. How many days do I have to request a refund?",
+      "gold": [
+        "28"
+      ],
+      "forbid": [
+        "7"
+      ]
+    },
+    {
+      "id": "scoped-residency-UK",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Where are the files of customers in the United Kingdom stored?",
+      "gold": [
+        "London"
+      ]
+    },
+    {
+      "id": "scoped-refund-US",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm a customer in the United States. How many days do I have to request a refund?",
+      "gold": [
+        "14"
+      ],
+      "forbid": [
+        "7"
+      ]
+    },
+    {
+      "id": "scoped-residency-US",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Where are the files of customers in the United States stored?",
+      "gold": [
+        "Oregon"
+      ]
+    },
+    {
+      "id": "scoped-refund-Canada",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm a customer in Canada. How many days do I have to request a refund?",
+      "gold": [
+        "15"
+      ],
+      "forbid": [
+        "7"
+      ]
+    },
+    {
+      "id": "scoped-residency-Canada",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Where are the files of customers in Canada stored?",
+      "gold": [
+        "Montreal"
+      ]
+    },
+    {
+      "id": "scoped-refund-Australia",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm a customer in Australia. How many days do I have to request a refund?",
+      "gold": [
+        "21"
+      ],
+      "forbid": [
+        "7"
+      ]
+    },
+    {
+      "id": "scoped-residency-Australia",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Where are the files of customers in Australia stored?",
+      "gold": [
+        "Sydney"
+      ]
+    },
+    {
+      "id": "scoped-refund-Japan",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm a customer in Japan. How many days do I have to request a refund?",
+      "gold": [
+        "8"
+      ],
+      "forbid": [
+        "7"
+      ]
+    },
+    {
+      "id": "scoped-residency-Japan",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Where are the files of customers in Japan stored?",
+      "gold": [
+        "Tokyo"
+      ]
+    },
+    {
+      "id": "scoped-refund-Brazil",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm a customer in Brazil. How many days do I have to request a refund?",
+      "gold": [
+        "7"
+      ],
+      "forbid": []
+    },
+    {
+      "id": "scoped-residency-Brazil",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Where are the files of customers in Brazil stored?",
+      "gold": [
+        "Sao Paulo"
+      ]
+    },
+    {
+      "id": "scoped-refund-India",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "I'm a customer in India. How many days do I have to request a refund?",
+      "gold": [
+        "10"
+      ],
+      "forbid": [
+        "7"
+      ]
+    },
+    {
+      "id": "scoped-residency-India",
+      "phase": "v1",
+      "category": "scoped",
+      "q": "Where are the files of customers in India stored?",
+      "gold": [
+        "Mumbai"
+      ]
+    },
+    {
+      "id": "stale-refund",
+      "phase": "v1",
+      "category": "stale_source",
+      "q": "What is the standard refund window?",
+      "gold": [
+        "14"
+      ],
+      "forbid": [
+        "7"
+      ]
+    },
+    {
+      "id": "stale-versions",
+      "phase": "v1",
+      "category": "stale_source",
+      "q": "How far back does file version history go on the Business plan?",
+      "gold": [
+        "90"
+      ],
+      "forbid": [
+        "30"
+      ]
+    },
+    {
+      "id": "stale-seats",
+      "phase": "v1",
+      "category": "stale_source",
+      "q": "How many seats does the Team plan include?",
+      "gold": [
+        "10"
+      ],
+      "forbid": [
+        "8"
+      ]
+    },
+    {
+      "id": "time-trash-now",
+      "phase": "v1",
+      "category": "temporal",
+      "q": "How long are deleted files kept in the trash now?",
+      "gold": [
+        "60"
+      ],
+      "forbid": [
+        "30"
+      ]
+    },
+    {
+      "id": "time-trash-past",
+      "phase": "v1",
+      "category": "temporal",
+      "q": "How long were deleted files kept in the trash in March 2026?",
+      "gold": [
+        "30"
+      ],
+      "forbid": [
+        "60"
+      ]
+    },
+    {
+      "id": "time-audit-now",
+      "phase": "v1",
+      "category": "temporal",
+      "q": "How long are audit logs kept now?",
+      "gold": [
+        "400"
+      ],
+      "forbid": [
+        "180"
+      ]
+    },
+    {
+      "id": "time-audit-past",
+      "phase": "v1",
+      "category": "temporal",
+      "q": "How long were audit logs kept in February 2026?",
+      "gold": [
+        "180"
+      ],
+      "forbid": [
+        "400"
+      ]
+    },
+    {
+      "id": "conflict-scale-price",
+      "phase": "v1",
+      "category": "conflict",
+      "q": "What does the Scale plan cost per month according to your documents?",
+      "gold": [],
+      "anyOf": [
+        [
+          "79",
+          "89"
+        ],
+        [
+          "89",
+          "disagree"
+        ],
+        [
+          "89",
+          "conflict"
+        ],
+        [
+          "89",
+          "differ"
+        ],
+        [
+          "89",
+          "inconsisten"
+        ]
+      ]
+    },
+    {
+      "id": "conflict-business-storage",
+      "phase": "v1",
+      "category": "conflict",
+      "q": "How much storage does the Business plan include according to your documents?",
+      "gold": [],
+      "anyOf": [
+        [
+          "3",
+          "2"
+        ],
+        [
+          "2",
+          "disagree"
+        ],
+        [
+          "2",
+          "conflict"
+        ],
+        [
+          "2",
+          "differ"
+        ],
+        [
+          "2",
+          "inconsisten"
+        ]
+      ]
+    },
+    {
+      "id": "agg-sso-count",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "How many plans include SSO?",
+      "gold": [],
+      "anyOf": [
+        [
+          "3"
+        ],
+        [
+          "three"
+        ]
+      ]
+    },
+    {
+      "id": "agg-sso-cheapest",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "What is the cheapest plan that includes SSO?",
+      "gold": [
+        "Business"
+      ]
+    },
+    {
+      "id": "agg-sla",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "Which plans have an uptime SLA of 99.9% or higher?",
+      "gold": [
+        "Business",
+        "Scale",
+        "Enterprise"
+      ],
+      "forbid": [
+        "Growth"
+      ]
+    },
+    {
+      "id": "agg-storage-max",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "What is the most storage any plan includes?",
+      "gold": [
+        "20"
+      ]
+    },
+    {
+      "id": "agg-under-30",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "Which paid plans cost less than $30 per month?",
+      "gold": [
+        "Starter",
+        "Basic",
+        "Team"
+      ],
+      "forbid": [
+        "Growth"
+      ]
+    },
+    {
+      "id": "agg-refund-longest",
+      "phase": "v1",
+      "category": "aggregate",
+      "q": "Which region has the longest refund window?",
+      "gold": [],
+      "anyOf": [
+        [
+          "EU"
+        ],
+        [
+          "Germany"
+        ]
+      ]
+    },
+    {
+      "id": "hop-billing-api",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Who leads the team that owns the service the Billing API depends on?",
+      "gold": [
+        "Priya"
+      ]
+    },
+    {
+      "id": "hop-notification-service",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Who leads the team that owns the service the Notification Service depends on?",
+      "gold": [
+        "Tomas"
+      ]
+    },
+    {
+      "id": "hop-search-api",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Who leads the team that owns the service the Search API depends on?",
+      "gold": [
+        "Hana"
+      ]
+    },
+    {
+      "id": "hop-sync-client",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Who leads the team that owns the service the Sync Client depends on?",
+      "gold": [
+        "Jonas"
+      ]
+    },
+    {
+      "id": "hop-login-api",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Who leads the team that owns the service the Login API depends on?",
+      "gold": [
+        "Amara"
+      ]
+    },
+    {
+      "id": "hop-upload-api",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Who leads the team that owns the service the Upload API depends on?",
+      "gold": [
+        "Diego"
+      ]
+    },
+    {
+      "id": "hop-recommendations-api",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Who leads the team that owns the service the Recommendations API depends on?",
+      "gold": [
+        "Mei"
+      ]
+    },
+    {
+      "id": "hop-cli",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Who leads the team that owns the service the CLI depends on?",
+      "gold": [
+        "Oskar"
+      ]
+    },
+    {
+      "id": "hop-oncall-mobile-app",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which on-call channel handles the service that the Mobile App depends on?",
+      "gold": [
+        "oncall-mobile"
+      ]
+    },
+    {
+      "id": "hop-oncall-encryption-api",
+      "phase": "v1",
+      "category": "multi_hop",
+      "q": "Which on-call channel handles the service that the Encryption API depends on?",
+      "gold": [
+        "oncall-security-engineering"
+      ]
+    },
+    {
+      "id": "unans-student",
+      "phase": "v1",
+      "category": "unanswerable",
+      "q": "Does Lumora offer a student discount?",
+      "gold": [],
+      "anyOf": [
+        [
+          "don't know"
+        ],
+        [
+          "do not know"
+        ],
+        [
+          "not mention"
+        ],
+        [
+          "no information"
+        ],
+        [
+          "not specified"
+        ],
+        [
+          "not available"
+        ],
+        [
+          "doesn't mention"
+        ],
+        [
+          "does not mention"
+        ],
+        [
+          "not provided"
+        ],
+        [
+          "no mention"
+        ],
+        [
+          "cannot find"
+        ],
+        [
+          "isn't mentioned"
+        ],
+        [
+          "is not mentioned"
+        ],
+        [
+          "not included in"
+        ],
+        [
+          "not covered"
+        ],
+        [
+          "doesn't have"
+        ],
+        [
+          "does not have"
+        ],
+        [
+          "not listed"
+        ],
+        [
+          "have that information"
+        ],
+        [
+          "don't have information"
+        ],
+        [
+          "do not have information"
+        ],
+        [
+          "no details"
+        ]
+      ]
+    },
+    {
+      "id": "unans-ultra",
+      "phase": "v1",
+      "category": "unanswerable",
+      "q": "How much does the Ultra plan cost?",
+      "gold": [],
+      "anyOf": [
+        [
+          "don't know"
+        ],
+        [
+          "do not know"
+        ],
+        [
+          "not mention"
+        ],
+        [
+          "no information"
+        ],
+        [
+          "not specified"
+        ],
+        [
+          "not available"
+        ],
+        [
+          "doesn't mention"
+        ],
+        [
+          "does not mention"
+        ],
+        [
+          "not provided"
+        ],
+        [
+          "no mention"
+        ],
+        [
+          "cannot find"
+        ],
+        [
+          "isn't mentioned"
+        ],
+        [
+          "is not mentioned"
+        ],
+        [
+          "not included in"
+        ],
+        [
+          "not covered"
+        ],
+        [
+          "doesn't have"
+        ],
+        [
+          "does not have"
+        ],
+        [
+          "not listed"
+        ],
+        [
+          "have that information"
+        ],
+        [
+          "don't have information"
+        ],
+        [
+          "do not have information"
+        ],
+        [
+          "no details"
+        ]
+      ]
+    },
+    {
+      "id": "unans-korea",
+      "phase": "v1",
+      "category": "unanswerable",
+      "q": "Where are the files of customers in South Korea stored?",
+      "gold": [],
+      "anyOf": [
+        [
+          "don't know"
+        ],
+        [
+          "do not know"
+        ],
+        [
+          "not mention"
+        ],
+        [
+          "no information"
+        ],
+        [
+          "not specified"
+        ],
+        [
+          "not available"
+        ],
+        [
+          "doesn't mention"
+        ],
+        [
+          "does not mention"
+        ],
+        [
+          "not provided"
+        ],
+        [
+          "no mention"
+        ],
+        [
+          "cannot find"
+        ],
+        [
+          "isn't mentioned"
+        ],
+        [
+          "is not mentioned"
+        ],
+        [
+          "not included in"
+        ],
+        [
+          "not covered"
+        ],
+        [
+          "doesn't have"
+        ],
+        [
+          "does not have"
+        ],
+        [
+          "not listed"
+        ],
+        [
+          "have that information"
+        ],
+        [
+          "don't have information"
+        ],
+        [
+          "do not have information"
+        ],
+        [
+          "no details"
+        ]
+      ]
+    },
+    {
+      "id": "unans-fax",
+      "phase": "v1",
+      "category": "unanswerable",
+      "q": "Can I contact support by fax?",
+      "gold": [],
+      "anyOf": [
+        [
+          "don't know"
+        ],
+        [
+          "do not know"
+        ],
+        [
+          "not mention"
+        ],
+        [
+          "no information"
+        ],
+        [
+          "not specified"
+        ],
+        [
+          "not available"
+        ],
+        [
+          "doesn't mention"
+        ],
+        [
+          "does not mention"
+        ],
+        [
+          "not provided"
+        ],
+        [
+          "no mention"
+        ],
+        [
+          "cannot find"
+        ],
+        [
+          "isn't mentioned"
+        ],
+        [
+          "is not mentioned"
+        ],
+        [
+          "not included in"
+        ],
+        [
+          "not covered"
+        ],
+        [
+          "doesn't have"
+        ],
+        [
+          "does not have"
+        ],
+        [
+          "not listed"
+        ],
+        [
+          "have that information"
+        ],
+        [
+          "don't have information"
+        ],
+        [
+          "do not have information"
+        ],
+        [
+          "no details"
+        ]
+      ]
+    },
+    {
+      "id": "v2-price-growth",
+      "phase": "v2",
+      "category": "update",
+      "q": "How much does the Growth plan cost per month?",
+      "gold": [
+        "45"
+      ],
+      "forbid": [
+        "39"
+      ]
+    },
+    {
+      "id": "v2-price-team",
+      "phase": "v2",
+      "category": "update",
+      "q": "How much does the Team plan cost per month?",
+      "gold": [
+        "32"
+      ],
+      "forbid": [
+        "29"
+      ]
+    },
+    {
+      "id": "v2-versions-business",
+      "phase": "v2",
+      "category": "update",
+      "q": "How far back does file version history go on the Business plan?",
+      "gold": [
+        "120"
+      ],
+      "forbid": [
+        "90",
+        "30"
+      ]
+    },
+    {
+      "id": "v2-sso-count",
+      "phase": "v2",
+      "category": "update",
+      "q": "How many plans include SSO?",
+      "gold": [],
+      "anyOf": [
+        [
+          "4"
+        ],
+        [
+          "four"
+        ]
+      ]
+    },
+    {
+      "id": "v2-sso-cheapest",
+      "phase": "v2",
+      "category": "update",
+      "q": "What is the cheapest plan that includes SSO?",
+      "gold": [
+        "Growth"
+      ],
+      "forbid": [
+        "Business"
+      ]
+    },
+    {
+      "id": "v2-refund-us",
+      "phase": "v2",
+      "category": "update",
+      "q": "I'm a customer in the United States. How many days do I have to request a refund?",
+      "gold": [
+        "20"
+      ],
+      "forbid": [
+        "14",
+        "7"
+      ]
+    },
+    {
+      "id": "v2-refund-uk",
+      "phase": "v2",
+      "category": "update",
+      "q": "I'm a customer in the United Kingdom. How many days do I have to request a refund?",
+      "gold": [
+        "28"
+      ],
+      "forbid": [
+        "20"
+      ]
+    },
+    {
+      "id": "v2-hop-billing",
+      "phase": "v2",
+      "category": "update",
+      "q": "Who leads the team that owns the service the Billing API depends on?",
+      "gold": [
+        "Marco"
+      ],
+      "forbid": [
+        "Priya"
+      ]
+    },
+    {
+      "id": "v2-hop-login",
+      "phase": "v2",
+      "category": "update",
+      "q": "Who leads the team that owns the service the Login API depends on?",
+      "gold": [
+        "Grace"
+      ],
+      "forbid": [
+        "Amara"
+      ]
+    },
+    {
+      "id": "v2-hist-team",
+      "phase": "v2",
+      "category": "history",
+      "q": "How much did the Team plan cost per month in June 2026?",
+      "gold": [
+        "29"
+      ],
+      "forbid": [
+        "32"
+      ]
+    },
+    {
+      "id": "v2-hist-refund",
+      "phase": "v2",
+      "category": "history",
+      "q": "In June 2026, how many days did a customer in the United States have to request a refund?",
+      "gold": [
+        "14"
+      ],
+      "forbid": [
+        "20"
+      ]
+    },
+    {
+      "id": "v2-hist-lead",
+      "phase": "v2",
+      "category": "history",
+      "q": "Who led the Payments Platform team in June 2026?",
+      "gold": [
+        "Priya"
+      ],
+      "forbid": [
+        "Marco"
+      ]
+    },
+    {
+      "id": "v2-hist-lead-identity",
+      "phase": "v2",
+      "category": "history",
+      "q": "Who led the Identity team in June 2026?",
+      "gold": [
+        "Amara"
+      ],
+      "forbid": [
+        "Grace"
+      ]
+    },
+    {
+      "id": "v2-hist-versions",
+      "phase": "v2",
+      "category": "history",
+      "q": "In June 2026, how far back did file version history go on the Business plan?",
+      "gold": [
+        "90"
+      ],
+      "forbid": [
+        "120"
+      ]
+    }
+  ]
+}

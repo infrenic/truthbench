@@ -1,0 +1,14 @@
+{
+  "name": "truthbench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Does an AI knowledge system answer from what is true now, for this audience, at this time?",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "gen": "node gen.ts && node gen-large.ts && node gen-blind.ts",
+    "answer": "node answer.ts",
+    "analyze": "node analyze.ts"
+  }
+}
