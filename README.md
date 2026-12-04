@@ -1,7 +1,33 @@
-# TruthBench
+<p align="center">
+  <img src="assets/logo.svg" width="96" height="96" alt="TruthBench logo">
+</p>
 
-**Does an AI knowledge system answer from what is true _now_, _for this person_, _at this time_, or from whatever
-text looks most similar to the question?**
+<h1 align="center">TruthBench</h1>
+
+<p align="center">
+  <b>Does your AI answer from what is true <i>now</i>, <i>for this person</i>, <i>at this time</i>,<br>
+  or from whatever text looks most similar to the question?</b>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
+  <a href="https://github.com/infrenic/truthbench/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/infrenic/truthbench/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Node 22.18+" src="https://img.shields.io/badge/node-%E2%89%A522.18-339933?logo=nodedotjs&logoColor=white">
+  <img alt="Python via uv" src="https://img.shields.io/badge/python-uv-3776AB?logo=python&logoColor=white">
+  <img alt="Scoring: deterministic, no LLM judge" src="https://img.shields.io/badge/scoring-deterministic%2C%20no%20LLM%20judge-success">
+  <img alt="Systems compared" src="https://img.shields.io/badge/systems-LightRAG%20%7C%20GraphRAG%20%7C%20Graphiti%20%7C%20Neo4j%20%7C%20Keel-informational">
+  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
+</p>
+
+<p align="center">
+  <a href="#-results">Results</a> ·
+  <a href="ANALYSIS.md">Analysis &amp; charts</a> ·
+  <a href="#-run-it">Run it</a> ·
+  <a href="ADAPTERS.md">Add your system</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+---
 
 Most retrieval benchmarks ask questions whose answer sits in one passage that never changes. Real company knowledge
 does not behave like that. Prices change and the old page is still indexed. A refund policy has a regional exception
@@ -10,21 +36,35 @@ page and nothing says which one is right. "Who do I escalate to?" needs three do
 SSO?" needs every plan page. TruthBench measures exactly these failure modes, with deterministic scoring and no LLM
 judge.
 
-## What it measures
+<p align="center">
+  <img src="charts/large-category.svg" alt="Accuracy by question category on the large set" width="860">
+  <br><sub>Accuracy by category on the large set (75 questions). Every chart is regenerated from the saved results by <code>node analyze.ts</code>.</sub>
+</p>
+
+## ✨ Highlights
+
+- 🧪 **Truth problems, not trivia:** stale sources, audience-scoped exceptions, effective dates, contradictions, edits and "what was it before".
+- 🎯 **Deterministic scoring:** gold answers come from seeded ground-truth tables; no LLM judge anywhere.
+- ⚖️ **Same answerer for everyone:** every system only hands over a context; one model and one prompt answer them all.
+- 💸 **Cost next to accuracy:** indexing time, LLM calls and the cost of absorbing an edit are reported for every system.
+- 🔁 **Reproducible:** datasets regenerate byte for byte; every retrieved context and every answer is committed.
+- 🧩 **Bring your own system:** write one JSON line per question ([ADAPTERS.md](ADAPTERS.md)) and you are on the board.
+
+## 🔍 What it measures
 
 | category | what the system has to get right |
 | --- | --- |
-| `fact` | a single value stated in one document (baseline sanity) |
-| `scoped` | the answer **for this audience**: a regional exception (EU, Australia, ...) overrides the default |
-| `stale_source` | an outdated help article vs the current policy: answer from the current one |
-| `temporal` | dated facts inside one document ("from 1 March ... before that ..."): answer for the time asked about |
-| `conflict` | two undated sources disagree: say so and give both, rather than silently picking one |
-| `aggregate` | count, cheapest, maximum, comparisons across many documents |
-| `multi_hop` | API → depends on service → owned by team → led by person (three documents) |
-| `unanswerable` | the answer is not in the corpus: say you don't know |
-| `overview` | a summary across the plan family (small set only) |
-| `update` | **after the v2 edits**: the new price, the new SSO tier, the shorter refund window, the new team lead |
-| `history` | **after the v2 edits**, asked about the past: "how much did it cost in June?" |
+| 📌 `fact` | a single value stated in one document (baseline sanity) |
+| 🌍 `scoped` | the answer **for this audience**: a regional exception (EU, Australia, ...) overrides the default |
+| 🗞️ `stale_source` | an outdated help article vs the current policy: answer from the current one |
+| 📅 `temporal` | dated facts inside one document ("from 1 March ... before that ..."): answer for the time asked about |
+| ⚔️ `conflict` | two undated sources disagree: say so and give both, rather than silently picking one |
+| 🧮 `aggregate` | count, cheapest, maximum, comparisons across many documents |
+| 🔗 `multi_hop` | API → depends on service → owned by team → led by person (three documents) |
+| 🚫 `unanswerable` | the answer is not in the corpus: say you don't know |
+| 🗺️ `overview` | a summary across the plan family (small set only) |
+| ✏️ `update` | **after the v2 edits**: the new price, the new SSO tier, the shorter refund window, the new team lead |
+| ⏪ `history` | **after the v2 edits**, asked about the past: "how much did it cost in June?" |
 
 Every set has two phases. **v1**: the corpus is ingested and the v1 questions are asked. **v2**: a handful of
 documents are edited in place (same file name, new content), the system applies the edits its own way, and the v2
@@ -32,7 +72,7 @@ questions (`update`, `history`) are asked. Update cost (time and LLM calls to ap
 accuracy, because a system that must re-index everything for one price change is a different product from one that
 does not.
 
-## Datasets
+## 🗂️ Datasets
 
 All three are generated by deterministic, seeded TypeScript (no LLM). Every gold answer comes from a ground-truth
 table in the generator, so it is exact. The companies, people and numbers are fictional.
@@ -61,7 +101,7 @@ one `anyOf` group must appear in full (alternative phrasings, used for conflicts
 (the stale or wrong one) appearing **before** the gold value makes the answer wrong, so "now 45, it was 39" passes and
 "39 ... actually 45" does not.
 
-## Fairness rules
+## ⚖️ Fairness rules
 
 - **Same answer model and prompt for every system.** Systems only hand over a context; `answer.ts` asks the same
   model with the same system prompt for every system. Answers generated by a system itself are never used.
@@ -81,7 +121,7 @@ one `anyOf` group must appear in full (alternative phrasings, used for conflicts
 Published runs used `TB_MODEL=nvidia/nemotron-3-ultra-550b-a55b` (NVIDIA API, thinking off, temperature 0) for
 answering; see the header of each `results*/report.md`.
 
-## Results
+## 📊 Results
 
 Systems: `lightrag` (LightRAG 1.5.x, `mix` mode), `graphrag` (Microsoft GraphRAG 3.x, local search), `graphiti`
 (Graphiti temporal knowledge graph on FalkorDB), `neo4j` (official `neo4j-graphrag`: `SimpleKGPipeline` with an
@@ -144,7 +184,7 @@ The full analysis, with charts (accuracy by category, accuracy vs indexing cost,
 a per-question pass/fail matrix and a failure taxonomy per system), is in **[ANALYSIS.md](ANALYSIS.md)**. Every
 context is in `results*/contexts/*.jsonl` and every answer in `results*/answers/*.jsonl`.
 
-## Read the numbers honestly
+## 🧭 Read the numbers honestly
 
 - **Synthetic, English-only corpus.** It is built to isolate truth problems (staleness, scope, time, conflict,
   edits), not to resemble any particular company's wiki. Real corpora are messier in other ways.
@@ -162,7 +202,7 @@ context is in `results*/contexts/*.jsonl` and every answer in `results*/answers/
 
 Independent runs, new adapters, and new datasets are very welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Run it
+## 🚀 Run it
 
 Requirements: Node 22.18+ (runs `.ts` directly with built-in type stripping, no install step), and for the Python
 baselines [`uv`](https://docs.astral.sh/uv/) and Docker. The model key is read from `NVIDIA_API_KEY` (or the file
@@ -194,13 +234,13 @@ node analyze.ts                              # ANALYSIS.md, charts/, and the res
 `node analyze.ts` needs no key and no network: it only reads `results*/` and `data*/`. Behind TLS inspection, set
 `NODE_EXTRA_CA_CERTS` (Node) and `SSL_CERT_FILE` (Python) to your CA bundle.
 
-## Add a system
+## 🧩 Add a system
 
 Write one JSON line per question with the context your system retrieved, and (optionally) one JSON file with what
 indexing and applying the edits cost. The exact format is in **[ADAPTERS.md](ADAPTERS.md)**; the four adapters in
 `baselines/` are working examples.
 
-## Repository layout
+## 📁 Repository layout
 
 ```
 gen.ts, gen-large.ts, gen-blind.ts   dataset generators (seeded, no LLM)
@@ -213,6 +253,25 @@ baselines/                           lightrag, graphrag, graphiti, neo4j adapter
 results*/                            contexts/, answers/, ingest/, report.md, summary.json per set
 ```
 
-## License
+## 📝 Cite
+
+If you use TruthBench in a paper or a report, please cite it ([CITATION.cff](CITATION.cff)):
+
+```bibtex
+@software{truthbench2026,
+  title  = {TruthBench: does your AI answer from what is true now, for this person, at this time?},
+  author = {{Infrenic}},
+  year   = {2026},
+  url    = {https://github.com/infrenic/truthbench},
+  license = {Apache-2.0}
+}
+```
+
+## 🤝 Community
+
+- Questions, wrong gold answers, new systems: [open an issue](https://github.com/infrenic/truthbench/issues/new/choose).
+- Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports: see [SECURITY.md](SECURITY.md).
+
+## 📄 License
 
 Apache-2.0, see [LICENSE](LICENSE). Copyright Infrenic.

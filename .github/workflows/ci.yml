@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Datasets regenerate byte for byte
+        run: |
+          node gen.ts && node gen-large.ts && node gen-blind.ts
+          git diff --exit-code -- data data-large data-blind
+      - name: Analytics and README results are up to date
+        run: |
+          node analyze.ts
+          git diff --exit-code -- ANALYSIS.md charts README.md
+      - name: No failed answers left
+        run: ./verify-results.sh
+      - name: No keys or private data
+        run: |
+          if git grep -nIE 'nvapi-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|/home/[a-z]|/Users/[A-Za-z]' -- . ':!.github/workflows/ci.yml'; then
+            echo "Found something that looks like a key or a local path"; exit 1
+          fi

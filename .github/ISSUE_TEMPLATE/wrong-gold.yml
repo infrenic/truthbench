@@ -1,0 +1,16 @@
+name: Wrong or ambiguous gold answer
+description: A question whose gold answer is wrong, or that a correct answer fails
+labels: [dataset]
+body:
+  - type: input
+    id: qid
+    attributes: { label: Question id, placeholder: v2-price-growth }
+    validations: { required: true }
+  - type: dropdown
+    id: set
+    attributes: { label: Set, options: [small, large, blind] }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: What is wrong, description: Quote the corpus text that supports a different answer, and the answer that was scored wrong. }
+    validations: { required: true }

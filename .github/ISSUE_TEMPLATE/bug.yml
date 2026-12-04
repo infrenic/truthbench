@@ -1,0 +1,11 @@
+name: Bug
+description: Something in the generators, answerer, scorer, analytics or an adapter does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: The command you ran, what you expected, and the output. }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: Environment, placeholder: "Node 22.19, uv 0.5, Ubuntu 24.04" }

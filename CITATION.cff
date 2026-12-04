@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use TruthBench, please cite it as below."
+title: "TruthBench: does your AI answer from what is true now, for this person, at this time?"
+type: software
+authors:
+  - name: "Infrenic"
+repository-code: "https://github.com/infrenic/truthbench"
+url: "https://github.com/infrenic/truthbench"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-04
+keywords: [benchmark, retrieval-augmented generation, GraphRAG, knowledge graph, evaluation, temporal reasoning]

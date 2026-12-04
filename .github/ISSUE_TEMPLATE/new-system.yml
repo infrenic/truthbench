@@ -1,0 +1,23 @@
+name: Add a system or submit a run
+description: Propose a new system, a different configuration of a baseline, or an independent re-run
+labels: [submission]
+body:
+  - type: input
+    id: system
+    attributes: { label: System and version, placeholder: "LightRAG 1.5.8, hybrid mode" }
+    validations: { required: true }
+  - type: textarea
+    id: settings
+    attributes: { label: Settings, description: Index model, embedder, retrieval mode, chunking, and how edits are applied. }
+    validations: { required: true }
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Fairness rules
+      options:
+        - label: Contexts follow ADAPTERS.md and are answered by answer.ts (same model, prompt and 10,000-character cap)
+          required: true
+        - label: No ERROR answers remain (./verify-results.sh passes)
+          required: true
+        - label: No keys, local paths or personal data in any submitted file
+          required: true
