@@ -1,0 +1,14 @@
+{
+  "v1": {
+    "ms": 1828311,
+    "llmCalls": 745,
+    "tokensIn": 1517439,
+    "tokensOut": 49067
+  },
+  "v2": {
+    "ms": 226277,
+    "llmCalls": 65,
+    "tokensIn": 118312,
+    "tokensOut": 10406
+  }
+}

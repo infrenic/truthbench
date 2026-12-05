@@ -1,0 +1,22 @@
+{
+  "v1": {
+    "ms": 968150,
+    "llmCalls": 439,
+    "tokensIn": 825236,
+    "tokensOut": 24392
+  },
+  "v2_update_command": {
+    "ms": 6112,
+    "llmCalls": 1,
+    "tokensIn": 27,
+    "tokensOut": 3,
+    "appliedEdits": false
+  },
+  "v2": {
+    "ms": 132041,
+    "llmCalls": 33,
+    "tokensIn": 58195,
+    "tokensOut": 12666,
+    "method": "full re-index (LLM cache on)"
+  }
+}

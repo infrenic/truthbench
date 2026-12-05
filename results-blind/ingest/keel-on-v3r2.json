@@ -1,0 +1,20 @@
+{
+  "v1": {
+    "ms": 30243926,
+    "llmCalls": 211,
+    "tokensIn": 241675,
+    "tokensOut": 44889
+  },
+  "v2": {
+    "ms": 60342,
+    "llmCalls": 8,
+    "tokensIn": 9065,
+    "tokensOut": 2023
+  },
+  "query": {
+    "questions": 70,
+    "llmCalls": 0,
+    "tokensIn": 0,
+    "tokensOut": 0
+  }
+}

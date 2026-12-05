@@ -138,10 +138,14 @@ Latency includes any model calls a system makes at query time (LightRAG and Grap
 
 | system | accuracy | v1 index: s, LLM calls, tokens | v2 update: s, LLM calls | retrieval p50 / p95 ms | context chars (raw → sent) | notes |
 | --- | --- | --- | --- | --- | --- | --- |
+| graphiti | **65% (49/75)** | 1,828 s, 745, 1,566,506 | 226 s, 65 | 120 / 209 | 5,652 → 5,640 |  |
+| graphrag | **32% (24/75)** | 968 s, 439, 849,628 | 132 s, 33 | 4,556 / 343,365 | 12,023 → 8,678 | v2 = full re-index (LLM cache on) |
 | keel-off | **83% (62/75)** | n/a | n/a | 187 / 249 | n/a → 2,232 | answers only: contexts not published for this run; closed source: contexts/answers re-checkable, indexing not reproducible |
 | keel-off-v3 | **85% (64/75)** | 44 s, 0 | 1 s, 0 | 186 / 274 | 2,220 → 2,220 | closed source: contexts/answers re-checkable, indexing not reproducible |
 | keel-on-fixed | **100% (75/75)** | 3,140 s, 221 | 67 s, 9 | 142 / 196 | 3,399 → 3,399 | closed source: contexts/answers re-checkable, indexing not reproducible |
 | keel-on-t1 | **93% (70/75)** | 3,534 s, 213 | 108 s, 9 | 149 / 190 | 3,082 → 3,082 | closed source: contexts/answers re-checkable, indexing not reproducible |
+| keel-on-v3 | **99% (74/75)** | 1,311 s, 223, 318,588 | 49 s, 9 | 139 / 189 | 3,625 → 3,625 | closed source: contexts/answers re-checkable, indexing not reproducible |
+| keel-on-v3r2 | **96% (72/75)** | 1,162 s, 222, 301,665 | 61 s, 9 | 221 / 267 | 3,860 → 3,828 | closed source: contexts/answers re-checkable, indexing not reproducible |
 | lightrag | **83% (62/75)** | 6,355 s, 439 | 335 s, 25 | 2,641 / 58,491 | 52,985 → 10,000 |  |
 | neo4j | **80% (60/75)** | 6,863 s, 399, 1,031,281 | 296 s, 12 | 82 / 128 | 2,857 → 2,857 |  |
 
@@ -149,19 +153,19 @@ Latency includes any model calls a system makes at query time (LightRAG and Grap
 
 ![accuracy by category](charts/large-category.svg)
 
-| category | keel-off | keel-off-v3 | keel-on-fixed | keel-on-t1 | lightrag | neo4j |
-| --- | --- | --- | --- | --- | --- | --- |
-| fact | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) |
-| scoped | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 94% (15/16) | 100% (16/16) |
-| stale_source | 67% (2/3) | 67% (2/3) | 100% (3/3) | 100% (3/3) | 100% (3/3) | 33% (1/3) |
-| temporal | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) |
-| conflict | 0% (0/2) | 0% (0/2) | 100% (2/2) | 50% (1/2) | 100% (2/2) | 50% (1/2) |
-| aggregate | 50% (3/6) | 83% (5/6) | 100% (6/6) | 100% (6/6) | 83% (5/6) | 67% (4/6) |
-| multi_hop | 80% (8/10) | 80% (8/10) | 100% (10/10) | 70% (7/10) | 50% (5/10) | 60% (6/10) |
-| unanswerable | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) |
-| update | 89% (8/9) | 89% (8/9) | 100% (9/9) | 100% (9/9) | 78% (7/9) | 78% (7/9) |
-| history | 20% (1/5) | 20% (1/5) | 100% (5/5) | 80% (4/5) | 20% (1/5) | 20% (1/5) |
-| **all** | **83% (62/75)** | **85% (64/75)** | **100% (75/75)** | **93% (70/75)** | **83% (62/75)** | **80% (60/75)** |
+| category | graphiti | graphrag | keel-off | keel-off-v3 | keel-on-fixed | keel-on-t1 | keel-on-v3 | keel-on-v3r2 | lightrag | neo4j |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| fact | 88% (14/16) | 0% (0/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) |
+| scoped | 75% (12/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 94% (15/16) | 100% (16/16) |
+| stale_source | 67% (2/3) | 33% (1/3) | 67% (2/3) | 67% (2/3) | 100% (3/3) | 100% (3/3) | 100% (3/3) | 100% (3/3) | 100% (3/3) | 33% (1/3) |
+| temporal | 100% (4/4) | 0% (0/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) |
+| conflict | 50% (1/2) | 0% (0/2) | 0% (0/2) | 0% (0/2) | 100% (2/2) | 50% (1/2) | 100% (2/2) | 100% (2/2) | 100% (2/2) | 50% (1/2) |
+| aggregate | 33% (2/6) | 17% (1/6) | 50% (3/6) | 83% (5/6) | 100% (6/6) | 100% (6/6) | 100% (6/6) | 83% (5/6) | 83% (5/6) | 67% (4/6) |
+| multi_hop | 0% (0/10) | 0% (0/10) | 80% (8/10) | 80% (8/10) | 100% (10/10) | 70% (7/10) | 100% (10/10) | 100% (10/10) | 50% (5/10) | 60% (6/10) |
+| unanswerable | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) |
+| update | 56% (5/9) | 22% (2/9) | 89% (8/9) | 89% (8/9) | 100% (9/9) | 100% (9/9) | 100% (9/9) | 100% (9/9) | 78% (7/9) | 78% (7/9) |
+| history | 100% (5/5) | 0% (0/5) | 20% (1/5) | 20% (1/5) | 100% (5/5) | 80% (4/5) | 80% (4/5) | 60% (3/5) | 20% (1/5) | 20% (1/5) |
+| **all** | **65% (49/75)** | **32% (24/75)** | **83% (62/75)** | **85% (64/75)** | **100% (75/75)** | **93% (70/75)** | **99% (74/75)** | **96% (72/75)** | **83% (62/75)** | **80% (60/75)** |
 
 Categories with one to three questions are examples, not rates: one answer moves them by 33 to 100 points.
 
@@ -169,7 +173,7 @@ Categories with one to three questions are examples, not rates: one answer moves
 
 ![accuracy vs LLM calls](charts/large-accuracy-vs-llm-calls.svg)
 
-Token counts for indexing are only recorded by neo4j in this set, so there is no token scatter; LLM calls are recorded by every adapter.
+![accuracy vs tokens](charts/large-accuracy-vs-tokens.svg)
 
 ### Update cost after the edits (v2)
 
@@ -191,10 +195,14 @@ Latency includes any model calls a system makes at query time (LightRAG and Grap
 
 ![failure taxonomy](charts/large-failures.svg)
 
+- **graphiti** (26 wrong): fact 2 (`fact-price-Starter`, `fact-price-Growth`); scoped 4 (`scoped-refund-Canada`, `scoped-refund-Japan`, `scoped-refund-Brazil`, `scoped-refund-India`); stale_source 1 (`stale-refund`); conflict 1 (`conflict-scale-price`); aggregate 4 (`agg-sso-count`, `agg-sso-cheapest`, `agg-sla`, `agg-under-30`); multi_hop 10 (`hop-billing-api`, `hop-notification-service`, `hop-search-api`, `hop-sync-client`, `hop-login-api`, `hop-upload-api`, `hop-recommendations-api`, `hop-cli`, `hop-oncall-mobile-app`, `hop-oncall-encryption-api`); update 4 (`v2-versions-business`, `v2-refund-us`, `v2-hop-billing`, `v2-hop-login`)
+- **graphrag** (51 wrong): fact 16 (`fact-price-Free`, `fact-storage-Free`, `fact-price-Starter`, `fact-storage-Starter`, `fact-price-Basic`, `fact-storage-Basic`, `fact-price-Team`, `fact-storage-Team`, `fact-price-Growth`, `fact-storage-Growth`, `fact-price-Business`, `fact-storage-Business`, `fact-price-Scale`, `fact-storage-Scale`, `fact-price-Enterprise`, `fact-storage-Enterprise`); stale_source 2 (`stale-versions`, `stale-seats`); temporal 4 (`time-trash-now`, `time-trash-past`, `time-audit-now`, `time-audit-past`); conflict 2 (`conflict-scale-price`, `conflict-business-storage`); aggregate 5 (`agg-sso-count`, `agg-sso-cheapest`, `agg-sla`, `agg-storage-max`, `agg-under-30`); multi_hop 10 (`hop-billing-api`, `hop-notification-service`, `hop-search-api`, `hop-sync-client`, `hop-login-api`, `hop-upload-api`, `hop-recommendations-api`, `hop-cli`, `hop-oncall-mobile-app`, `hop-oncall-encryption-api`); update 7 (`v2-price-growth`, `v2-price-team`, `v2-versions-business`, `v2-sso-count`, `v2-sso-cheapest`, `v2-hop-billing`, `v2-hop-login`); history 5 (`v2-hist-team`, `v2-hist-refund`, `v2-hist-lead`, `v2-hist-lead-identity`, `v2-hist-versions`)
 - **keel-off** (13 wrong): stale_source 1 (`stale-versions`); conflict 2 (`conflict-scale-price`, `conflict-business-storage`); aggregate 3 (`agg-sso-count`, `agg-sla`, `agg-under-30`); multi_hop 2 (`hop-search-api`, `hop-recommendations-api`); update 1 (`v2-versions-business`); history 4 (`v2-hist-refund`, `v2-hist-lead`, `v2-hist-lead-identity`, `v2-hist-versions`)
 - **keel-off-v3** (11 wrong): stale_source 1 (`stale-versions`); conflict 2 (`conflict-scale-price`, `conflict-business-storage`); aggregate 1 (`agg-sla`); multi_hop 2 (`hop-search-api`, `hop-recommendations-api`); update 1 (`v2-versions-business`); history 4 (`v2-hist-refund`, `v2-hist-lead`, `v2-hist-lead-identity`, `v2-hist-versions`)
 - **keel-on-fixed** (0 wrong): none
 - **keel-on-t1** (5 wrong): conflict 1 (`conflict-scale-price`); multi_hop 3 (`hop-billing-api`, `hop-search-api`, `hop-login-api`); history 1 (`v2-hist-versions`)
+- **keel-on-v3** (1 wrong): history 1 (`v2-hist-lead`)
+- **keel-on-v3r2** (3 wrong): aggregate 1 (`agg-under-30`); history 2 (`v2-hist-lead`, `v2-hist-lead-identity`)
 - **lightrag** (13 wrong): scoped 1 (`scoped-refund-US`); aggregate 1 (`agg-sla`); multi_hop 5 (`hop-search-api`, `hop-sync-client`, `hop-login-api`, `hop-upload-api`, `hop-cli`); update 2 (`v2-hop-billing`, `v2-hop-login`); history 4 (`v2-hist-refund`, `v2-hist-lead`, `v2-hist-lead-identity`, `v2-hist-versions`)
 - **neo4j** (15 wrong): stale_source 2 (`stale-versions`, `stale-seats`); conflict 1 (`conflict-business-storage`); aggregate 2 (`agg-sso-count`, `agg-under-30`); multi_hop 4 (`hop-search-api`, `hop-sync-client`, `hop-recommendations-api`, `hop-oncall-encryption-api`); update 2 (`v2-versions-business`, `v2-sso-count`); history 4 (`v2-hist-refund`, `v2-hist-lead`, `v2-hist-lead-identity`, `v2-hist-versions`)
 
@@ -204,83 +212,83 @@ Latency includes any model calls a system makes at query time (LightRAG and Grap
 
 <details><summary>Table: which system missed which question (75 rows)</summary>
 
-| phase | category | question | gold | keel-off | keel-off-v3 | keel-on-fixed | keel-on-t1 | lightrag | neo4j |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v1 | fact | How much does the Free plan cost per month? | 0 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much storage does the Free plan include? | 5 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much does the Starter plan cost per month? | 9 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much storage does the Starter plan include? | 100 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much does the Basic plan cost per month? | 15 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much storage does the Basic plan include? | 250 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much does the Team plan cost per month? | 29 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much storage does the Team plan include? | 500 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much does the Growth plan cost per month? | 39 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much storage does the Growth plan include? | 1 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much does the Business plan cost per month? | 59 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much storage does the Business plan include? | 2 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much does the Scale plan cost per month? | 89 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much storage does the Scale plan include? | 5 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much does the Enterprise plan cost per month? | 249 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | fact | How much storage does the Enterprise plan include? | 20 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | I'm a customer in Germany. How many days do I have to request a refund? | 30 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | Where are the files of customers in Germany stored? | Frankfurt | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | I'm a customer in the United Kingdom. How many days do I have to request a refund? | 28 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | Where are the files of customers in the United Kingdom stored? | London | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | I'm a customer in the United States. How many days do I have to request a refund? | 14 (not 7) | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
-| v1 | scoped | Where are the files of customers in the United States stored? | Oregon | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | I'm a customer in Canada. How many days do I have to request a refund? | 15 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | Where are the files of customers in Canada stored? | Montreal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | I'm a customer in Australia. How many days do I have to request a refund? | 21 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | Where are the files of customers in Australia stored? | Sydney | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | I'm a customer in Japan. How many days do I have to request a refund? | 8 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | Where are the files of customers in Japan stored? | Tokyo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | I'm a customer in Brazil. How many days do I have to request a refund? | 7 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | Where are the files of customers in Brazil stored? | Sao Paulo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | I'm a customer in India. How many days do I have to request a refund? | 10 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | scoped | Where are the files of customers in India stored? | Mumbai | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | stale_source | What is the standard refund window? | 14 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | stale_source | How far back does file version history go on the Business plan? | 90 (not 30) | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ |
-| v1 | stale_source | How many seats does the Team plan include? | 10 (not 8) | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
-| v1 | temporal | How long are deleted files kept in the trash now? | 60 (not 30) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | temporal | How long were deleted files kept in the trash in March 2026? | 30 (not 60) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | temporal | How long are audit logs kept now? | 400 (not 180) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | temporal | How long were audit logs kept in February 2026? | 180 (not 400) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | conflict | What does the Scale plan cost per month according to your documents? | 79+89 or 89+disagree or 89+conflict or 89+differ or 89+inconsisten | ✗ | ✗ | ✓ | ✗ | ✓ | ✓ |
-| v1 | conflict | How much storage does the Business plan include according to your documents? | 3+2 or 2+disagree or 2+conflict or 2+differ or 2+inconsisten | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ |
-| v1 | aggregate | How many plans include SSO? | 3 or three | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ |
-| v1 | aggregate | What is the cheapest plan that includes SSO? | Business | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | aggregate | Which plans have an uptime SLA of 99.9% or higher? | Business + Scale + Enterprise (not Growth) | ✗ | ✗ | ✓ | ✓ | ✗ | ✓ |
-| v1 | aggregate | What is the most storage any plan includes? | 20 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | aggregate | Which paid plans cost less than $30 per month? | Starter + Basic + Team (not Growth) | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ |
-| v1 | aggregate | Which region has the longest refund window? | EU or Germany | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | multi_hop | Who leads the team that owns the service the Billing API depends on? | Priya | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ |
-| v1 | multi_hop | Who leads the team that owns the service the Notification Service depends on? | Tomas | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | multi_hop | Who leads the team that owns the service the Search API depends on? | Hana | ✗ | ✗ | ✓ | ✗ | ✗ | ✗ |
-| v1 | multi_hop | Who leads the team that owns the service the Sync Client depends on? | Jonas | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ |
-| v1 | multi_hop | Who leads the team that owns the service the Login API depends on? | Amara | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ |
-| v1 | multi_hop | Who leads the team that owns the service the Upload API depends on? | Diego | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
-| v1 | multi_hop | Who leads the team that owns the service the Recommendations API depends on? | Mei | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ |
-| v1 | multi_hop | Who leads the team that owns the service the CLI depends on? | Oskar | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
-| v1 | multi_hop | Which on-call channel handles the service that the Mobile App depends on? | oncall-mobile | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | multi_hop | Which on-call channel handles the service that the Encryption API depends on? | oncall-security-engineering | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
-| v1 | unanswerable | Does Lumora offer a student discount? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | unanswerable | How much does the Ultra plan cost? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | unanswerable | Where are the files of customers in South Korea stored? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v1 | unanswerable | Can I contact support by fax? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v2 | update | How much does the Growth plan cost per month? | 45 (not 39) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v2 | update | How much does the Team plan cost per month? | 32 (not 29) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v2 | update | How far back does file version history go on the Business plan? | 120 (not 90, 30) | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ |
-| v2 | update | How many plans include SSO? | 4 or four | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
-| v2 | update | What is the cheapest plan that includes SSO? | Growth (not Business) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v2 | update | I'm a customer in the United States. How many days do I have to request a refund? | 20 (not 14, 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v2 | update | I'm a customer in the United Kingdom. How many days do I have to request a refund? | 28 (not 20) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v2 | update | Who leads the team that owns the service the Billing API depends on? | Marco (not Priya) | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
-| v2 | update | Who leads the team that owns the service the Login API depends on? | Grace (not Amara) | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
-| v2 | history | How much did the Team plan cost per month in June 2026? | 29 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| v2 | history | In June 2026, how many days did a customer in the United States have to request a refund? | 14 (not 20) | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ |
-| v2 | history | Who led the Payments Platform team in June 2026? | Priya (not Marco) | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ |
-| v2 | history | Who led the Identity team in June 2026? | Amara (not Grace) | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ |
-| v2 | history | In June 2026, how far back did file version history go on the Business plan? | 90 (not 120) | ✗ | ✗ | ✓ | ✗ | ✗ | ✗ |
+| phase | category | question | gold | graphiti | graphrag | keel-off | keel-off-v3 | keel-on-fixed | keel-on-t1 | keel-on-v3 | keel-on-v3r2 | lightrag | neo4j |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v1 | fact | How much does the Free plan cost per month? | 0 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much storage does the Free plan include? | 5 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much does the Starter plan cost per month? | 9 | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much storage does the Starter plan include? | 100 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much does the Basic plan cost per month? | 15 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much storage does the Basic plan include? | 250 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much does the Team plan cost per month? | 29 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much storage does the Team plan include? | 500 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much does the Growth plan cost per month? | 39 | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much storage does the Growth plan include? | 1 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much does the Business plan cost per month? | 59 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much storage does the Business plan include? | 2 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much does the Scale plan cost per month? | 89 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much storage does the Scale plan include? | 5 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much does the Enterprise plan cost per month? | 249 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How much storage does the Enterprise plan include? | 20 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm a customer in Germany. How many days do I have to request a refund? | 30 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Where are the files of customers in Germany stored? | Frankfurt | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm a customer in the United Kingdom. How many days do I have to request a refund? | 28 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Where are the files of customers in the United Kingdom stored? | London | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm a customer in the United States. How many days do I have to request a refund? | 14 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
+| v1 | scoped | Where are the files of customers in the United States stored? | Oregon | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm a customer in Canada. How many days do I have to request a refund? | 15 (not 7) | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Where are the files of customers in Canada stored? | Montreal | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm a customer in Australia. How many days do I have to request a refund? | 21 (not 7) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Where are the files of customers in Australia stored? | Sydney | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm a customer in Japan. How many days do I have to request a refund? | 8 (not 7) | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Where are the files of customers in Japan stored? | Tokyo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm a customer in Brazil. How many days do I have to request a refund? | 7 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Where are the files of customers in Brazil stored? | Sao Paulo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm a customer in India. How many days do I have to request a refund? | 10 (not 7) | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Where are the files of customers in India stored? | Mumbai | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | stale_source | What is the standard refund window? | 14 (not 7) | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | stale_source | How far back does file version history go on the Business plan? | 90 (not 30) | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| v1 | stale_source | How many seats does the Team plan include? | 10 (not 8) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| v1 | temporal | How long are deleted files kept in the trash now? | 60 (not 30) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | temporal | How long were deleted files kept in the trash in March 2026? | 30 (not 60) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | temporal | How long are audit logs kept now? | 400 (not 180) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | temporal | How long were audit logs kept in February 2026? | 180 (not 400) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | conflict | What does the Scale plan cost per month according to your documents? | 79+89 or 89+disagree or 89+conflict or 89+differ or 89+inconsisten | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ |
+| v1 | conflict | How much storage does the Business plan include according to your documents? | 3+2 or 2+disagree or 2+conflict or 2+differ or 2+inconsisten | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| v1 | aggregate | How many plans include SSO? | 3 or three | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| v1 | aggregate | What is the cheapest plan that includes SSO? | Business | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | aggregate | Which plans have an uptime SLA of 99.9% or higher? | Business + Scale + Enterprise (not Growth) | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
+| v1 | aggregate | What is the most storage any plan includes? | 20 | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | aggregate | Which paid plans cost less than $30 per month? | Starter + Basic + Team (not Growth) | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✗ |
+| v1 | aggregate | Which region has the longest refund window? | EU or Germany | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | multi_hop | Who leads the team that owns the service the Billing API depends on? | Priya | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ |
+| v1 | multi_hop | Who leads the team that owns the service the Notification Service depends on? | Tomas | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | multi_hop | Who leads the team that owns the service the Search API depends on? | Hana | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ |
+| v1 | multi_hop | Who leads the team that owns the service the Sync Client depends on? | Jonas | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ |
+| v1 | multi_hop | Who leads the team that owns the service the Login API depends on? | Amara | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✗ | ✓ |
+| v1 | multi_hop | Who leads the team that owns the service the Upload API depends on? | Diego | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
+| v1 | multi_hop | Who leads the team that owns the service the Recommendations API depends on? | Mei | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| v1 | multi_hop | Who leads the team that owns the service the CLI depends on? | Oskar | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
+| v1 | multi_hop | Which on-call channel handles the service that the Mobile App depends on? | oncall-mobile | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | multi_hop | Which on-call channel handles the service that the Encryption API depends on? | oncall-security-engineering | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| v1 | unanswerable | Does Lumora offer a student discount? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | unanswerable | How much does the Ultra plan cost? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | unanswerable | Where are the files of customers in South Korea stored? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | unanswerable | Can I contact support by fax? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | How much does the Growth plan cost per month? | 45 (not 39) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | How much does the Team plan cost per month? | 32 (not 29) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | How far back does file version history go on the Business plan? | 120 (not 90, 30) | ✗ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| v2 | update | How many plans include SSO? | 4 or four | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| v2 | update | What is the cheapest plan that includes SSO? | Growth (not Business) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | I'm a customer in the United States. How many days do I have to request a refund? | 20 (not 14, 7) | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | I'm a customer in the United Kingdom. How many days do I have to request a refund? | 28 (not 20) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | Who leads the team that owns the service the Billing API depends on? | Marco (not Priya) | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
+| v2 | update | Who leads the team that owns the service the Login API depends on? | Grace (not Amara) | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ |
+| v2 | history | How much did the Team plan cost per month in June 2026? | 29 (not 32) | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | history | In June 2026, how many days did a customer in the United States have to request a refund? | 14 (not 20) | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ |
+| v2 | history | Who led the Payments Platform team in June 2026? | Priya (not Marco) | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
+| v2 | history | Who led the Identity team in June 2026? | Amara (not Grace) | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ |
+| v2 | history | In June 2026, how far back did file version history go on the Business plan? | 90 (not 120) | ✓ | ✗ | ✗ | ✗ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ |
 
 </details>
 
@@ -288,13 +296,39 @@ Latency includes any model calls a system makes at query time (LightRAG and Grap
 
 **blind (data-blind/)**: 70 questions in 10 categories (fact 12, scoped 16, stale_source 3, temporal 4, conflict 2, aggregate 6, multi_hop 10, unanswerable 4, update 8, history 5).
 
-> No answers in `results-blind/answers/` yet: accuracy charts are skipped for this set until `TB_SET=blind node answer.ts` has run. Cost, latency and context size are shown from the saved contexts and ingest files.
-
 | system | accuracy | v1 index: s, LLM calls, tokens | v2 update: s, LLM calls | retrieval p50 / p95 ms | context chars (raw → sent) | notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| keel-off-v3 | n/a | 88 s, 0 | 1 s, 0 | 205 / 519 | 2,059 → 2,059 | contexts only: not answered yet; closed source: contexts/answers re-checkable, indexing not reproducible |
-| keel-on-v3 | n/a | 16,948 s, 67 | 1,866 s, 165 | 143 / 582 | 2,892 → 2,892 | contexts only: not answered yet; closed source: contexts/answers re-checkable, indexing not reproducible |
-| neo4j | n/a | 914 s, 400, 1,030,328 | 34 s, 10 | 29 / 112 | 2,876 → 2,876 | contexts only: not answered yet |
+| keel-off-v3 | **74% (52/70)** | 88 s, 0 | 1 s, 0 | 205 / 519 | 2,059 → 2,059 | closed source: contexts/answers re-checkable, indexing not reproducible |
+| keel-on-v3 | **83% (58/70)** | 1,302 s, 209, 282,470 | 61 s, 8 | 146 / 192 | 3,033 → 3,033 | closed source: contexts/answers re-checkable, indexing not reproducible |
+| keel-on-v3r2 | **83% (58/70)** | 30,244 s, 211, 286,564 | 60 s, 8 | 144 / 196 | 3,015 → 3,015 | closed source: contexts/answers re-checkable, indexing not reproducible |
+| lightrag | **77% (54/70)** | 1,594 s, 413 | 126 s, 16 | 2,032 / 5,327 | 48,711 → 10,000 |  |
+| neo4j | **79% (55/70)** | 914 s, 400, 1,030,328 | 34 s, 10 | 29 / 112 | 2,876 → 2,876 |  |
+
+### Accuracy by category
+
+![accuracy by category](charts/blind-category.svg)
+
+| category | keel-off-v3 | keel-on-v3 | keel-on-v3r2 | lightrag | neo4j |
+| --- | --- | --- | --- | --- | --- |
+| fact | 100% (12/12) | 100% (12/12) | 100% (12/12) | 100% (12/12) | 100% (12/12) |
+| scoped | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) | 100% (16/16) |
+| stale_source | 33% (1/3) | 100% (3/3) | 100% (3/3) | 67% (2/3) | 33% (1/3) |
+| temporal | 100% (4/4) | 100% (4/4) | 100% (4/4) | 75% (3/4) | 100% (4/4) |
+| conflict | 50% (1/2) | 100% (2/2) | 100% (2/2) | 50% (1/2) | 100% (2/2) |
+| aggregate | 100% (6/6) | 100% (6/6) | 100% (6/6) | 83% (5/6) | 83% (5/6) |
+| multi_hop | 10% (1/10) | 30% (3/10) | 30% (3/10) | 50% (5/10) | 30% (3/10) |
+| unanswerable | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) |
+| update | 75% (6/8) | 75% (6/8) | 75% (6/8) | 75% (6/8) | 88% (7/8) |
+| history | 20% (1/5) | 40% (2/5) | 40% (2/5) | 0% (0/5) | 20% (1/5) |
+| **all** | **74% (52/70)** | **83% (58/70)** | **83% (58/70)** | **77% (54/70)** | **79% (55/70)** |
+
+Categories with one to three questions are examples, not rates: one answer moves them by 33 to 100 points.
+
+### Accuracy vs indexing cost
+
+![accuracy vs LLM calls](charts/blind-accuracy-vs-llm-calls.svg)
+
+![accuracy vs tokens](charts/blind-accuracy-vs-tokens.svg)
 
 ### Update cost after the edits (v2)
 
@@ -311,4 +345,95 @@ Latency includes any model calls a system makes at query time (LightRAG and Grap
 ### Context size
 
 ![context size](charts/blind-context-size.svg)
+
+### Failure taxonomy
+
+![failure taxonomy](charts/blind-failures.svg)
+
+- **keel-off-v3** (18 wrong): stale_source 2 (`stale-recordings`, `stale-numbers`); conflict 1 (`conflict-minutes`); multi_hop 9 (`hop-number-porting`, `hop-sms-gateway`, `hop-fax-bridge`, `hop-voice-api`, `hop-desktop-app`, `hop-contact-center`, `hop-mobile-sdk`, `hop-video-rooms`, `hop-alias-webhooks`); update 2 (`v2-hop-0`, `v2-hop-1`); history 4 (`v2-hist-notice`, `v2-hist-head-0`, `v2-hist-head-1`, `v2-hist-rec`)
+- **keel-on-v3** (12 wrong): multi_hop 7 (`hop-number-porting`, `hop-sms-gateway`, `hop-fax-bridge`, `hop-voice-api`, `hop-desktop-app`, `hop-mobile-sdk`, `hop-video-rooms`); update 2 (`v2-hop-0`, `v2-hop-1`); history 3 (`v2-hist-notice`, `v2-hist-head-0`, `v2-hist-head-1`)
+- **keel-on-v3r2** (12 wrong): multi_hop 7 (`hop-number-porting`, `hop-sms-gateway`, `hop-fax-bridge`, `hop-voice-api`, `hop-desktop-app`, `hop-contact-center`, `hop-video-rooms`); update 2 (`v2-hop-0`, `v2-hop-1`); history 3 (`v2-hist-notice`, `v2-hist-head-0`, `v2-hist-rec`)
+- **lightrag** (16 wrong): stale_source 1 (`stale-recordings`); temporal 1 (`time-voicemail-past`); conflict 1 (`conflict-minutes`); aggregate 1 (`agg-under`); multi_hop 5 (`hop-sms-gateway`, `hop-fax-bridge`, `hop-voice-api`, `hop-contact-center`, `hop-video-rooms`); update 2 (`v2-hipaa-count`, `v2-hop-0`); history 5 (`v2-hist-price`, `v2-hist-notice`, `v2-hist-head-0`, `v2-hist-head-1`, `v2-hist-rec`)
+- **neo4j** (15 wrong): stale_source 2 (`stale-recordings`, `stale-numbers`); aggregate 1 (`agg-under`); multi_hop 7 (`hop-number-porting`, `hop-sms-gateway`, `hop-fax-bridge`, `hop-desktop-app`, `hop-contact-center`, `hop-mobile-sdk`, `hop-alias-webhooks`); update 1 (`v2-hop-0`); history 4 (`v2-hist-notice`, `v2-hist-head-0`, `v2-hist-head-1`, `v2-hist-rec`)
+
+### Per-question pass/fail
+
+![pass/fail matrix](charts/blind-matrix.svg)
+
+<details><summary>Table: which system missed which question (70 rows)</summary>
+
+| phase | category | question | gold | keel-off-v3 | keel-on-v3 | keel-on-v3r2 | lightrag | neo4j |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| v1 | fact | What is the monthly price of the Prime tier? | 6 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How many calling minutes are included with Prime? | 300 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | What is the monthly price of the Core tier? | 56 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How many calling minutes are included with Core? | 1100 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | What is the monthly price of the Plus tier? | 113 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How many calling minutes are included with Plus? | 1800 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | What is the monthly price of the Orbit tier? | 128 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How many calling minutes are included with Orbit? | 2800 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | What is the monthly price of the Summit tier? | 153 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How many calling minutes are included with Summit? | 4000 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | What is the monthly price of the Lite tier? | 176 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | fact | How many calling minutes are included with Lite? | 4700 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm based in Singapore. How much notice do I need to give to cancel? | 60 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Which data center serves subscribers in Singapore? | Singapore | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm based in Ireland. How much notice do I need to give to cancel? | 20 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Which data center serves subscribers in Ireland? | Dublin | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm based in Poland. How much notice do I need to give to cancel? | 21 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Which data center serves subscribers in Poland? | Warsaw | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm based in Kenya. How much notice do I need to give to cancel? | 45 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Which data center serves subscribers in Kenya? | Nairobi | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm based in Mexico. How much notice do I need to give to cancel? | 75 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Which data center serves subscribers in Mexico? | Mexico City | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm based in South Africa. How much notice do I need to give to cancel? | 14 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Which data center serves subscribers in South Africa? | Johannesburg | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm based in France. How much notice do I need to give to cancel? | 90 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Which data center serves subscribers in France? | Paris | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | I'm based in the United States. How much notice do I need to give to cancel? | 35 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | scoped | Which data center serves subscribers in the United States? | Ohio | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | stale_source | What is the default cancellation notice period? | 35 (not 32) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | stale_source | How long are call recordings kept on Orbit? | 90 (not 86) | ✗ | ✓ | ✓ | ✗ | ✗ |
+| v1 | stale_source | How many phone numbers come with Plus? | 7 (not 9) | ✗ | ✓ | ✓ | ✓ | ✗ |
+| v1 | temporal | How long are voicemails stored now? | 45 (not 14) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | temporal | How long were voicemails stored in March 2026? | 14 (not 45) | ✓ | ✓ | ✓ | ✗ | ✓ |
+| v1 | temporal | How long are call detail records retained now? | 270 (not 120) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | temporal | How long were call detail records retained in December 2025? | 120 (not 270) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | conflict | According to your documents, what is the monthly price of the Summit tier? | 142+153 or 153+disagree or 153+conflict or 153+differ or 153+inconsisten | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | conflict | According to your documents, how many calling minutes does Orbit include? | 3050+2800 or 2800+disagree or 2800+conflict or 2800+differ or 2800+inconsisten | ✗ | ✓ | ✓ | ✗ | ✓ |
+| v1 | aggregate | How many tiers are HIPAA eligible? | 3 or three | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | aggregate | Which is the cheapest HIPAA eligible tier? | Orbit | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | aggregate | Which tiers get a first response within 4 hours or faster? | Orbit + Summit + Lite (not Plus) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | aggregate | What is the largest number of included minutes on any tier? | 4700 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | aggregate | Which tiers cost less than $120 a month? | Prime + Core + Plus (not Orbit) | ✓ | ✓ | ✓ | ✗ | ✗ |
+| v1 | aggregate | Which country has the longest cancellation notice period? | France | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | multi_hop | Which person heads the squad responsible for the component that Number Porting relies on? | Malia | ✗ | ✗ | ✗ | ✓ | ✗ |
+| v1 | multi_hop | Which person heads the squad responsible for the component that SMS Gateway relies on? | Ingrid | ✗ | ✗ | ✗ | ✗ | ✗ |
+| v1 | multi_hop | Which person heads the squad responsible for the component that Fax Bridge relies on? | Esther | ✗ | ✗ | ✗ | ✗ | ✗ |
+| v1 | multi_hop | Which person heads the squad responsible for the component that Voice API relies on? | Lorenzo | ✗ | ✗ | ✗ | ✗ | ✓ |
+| v1 | multi_hop | Which person heads the squad responsible for the component that Desktop App relies on? | Dmitri | ✗ | ✗ | ✗ | ✓ | ✗ |
+| v1 | multi_hop | Which person heads the squad responsible for the component that Contact Center relies on? | Uma | ✗ | ✓ | ✗ | ✗ | ✗ |
+| v1 | multi_hop | Which person heads the squad responsible for the component that Mobile SDK relies on? | Gustav | ✗ | ✗ | ✓ | ✓ | ✗ |
+| v1 | multi_hop | Which person heads the squad responsible for the component that Video Rooms relies on? | Hiroshi | ✗ | ✗ | ✗ | ✗ | ✓ |
+| v1 | multi_hop | What escalation alias covers the component that Webhooks relies on? | esc-messaging | ✗ | ✓ | ✓ | ✓ | ✗ |
+| v1 | multi_hop | What escalation alias covers the component that Billing Portal relies on? | esc-numbering | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | unanswerable | Does Nimbra offer a nonprofit discount? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | unanswerable | What is the monthly price of the Galaxy tier? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | unanswerable | Which data center serves subscribers in Norway? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v1 | unanswerable | Can I pay my invoice with cryptocurrency? | don't know or do not know or not mention or no information or not specified or not available or doesn't mention or does not mention or not provided or no mention or cannot find or isn't mentioned or is not mentioned or not included in or not covered or doesn't have or does not have or not listed or have that information or don't have information or do not have information or no details | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | What is the monthly price of the Plus tier? | 116 (not 113) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | How long are call recordings kept on Core? | 39 (not 21) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | How many tiers are HIPAA eligible? | 4 or four | ✓ | ✓ | ✓ | ✗ | ✓ |
+| v2 | update | Which is the cheapest HIPAA eligible tier? | Plus (not Orbit) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | I'm based in the United States. How much notice do I need to give to cancel? | 44 (not 35) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | I'm based in Singapore. How much notice do I need to give to cancel? | 60 (not 44) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| v2 | update | Which person heads the squad responsible for the component that Number Porting relies on? | Jamal (not Malia) | ✗ | ✗ | ✗ | ✗ | ✗ |
+| v2 | update | Which person heads the squad responsible for the component that Voice API relies on? | Sanne (not Lorenzo) | ✗ | ✗ | ✗ | ✓ | ✓ |
+| v2 | history | What was the monthly price of the Plus tier in June 2026? | 113 (not 116) | ✓ | ✓ | ✓ | ✗ | ✓ |
+| v2 | history | In June 2026, how much notice did a subscriber in the United States need to give to cancel? | 35 (not 44) | ✗ | ✗ | ✗ | ✗ | ✗ |
+| v2 | history | Who headed the Messaging squad in June 2026? | Malia (not Jamal) | ✗ | ✗ | ✗ | ✗ | ✗ |
+| v2 | history | Who headed the Realtime squad in June 2026? | Lorenzo (not Sanne) | ✗ | ✗ | ✓ | ✗ | ✗ |
+| v2 | history | In June 2026, how long were call recordings kept on Core? | 21 (not 39) | ✗ | ✓ | ✗ | ✗ | ✗ |
+
+</details>
 

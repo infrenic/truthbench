@@ -156,33 +156,68 @@ than picking the best.
 
 #### large (data-large/): 75 questions
 
-| category | keel-off | keel-off-v3 | keel-on-fixed | keel-on-t1 | lightrag | neo4j |
-| --- | --- | --- | --- | --- | --- | --- |
-| fact (16) | 100% | 100% | 100% | 100% | 100% | 100% |
-| scoped (16) | 100% | 100% | 100% | 100% | 94% | 100% |
-| stale_source (3) | 67% | 67% | 100% | 100% | 100% | 33% |
-| temporal (4) | 100% | 100% | 100% | 100% | 100% | 100% |
-| conflict (2) | 0% | 0% | 100% | 50% | 100% | 50% |
-| aggregate (6) | 50% | 83% | 100% | 100% | 83% | 67% |
-| multi_hop (10) | 80% | 80% | 100% | 70% | 50% | 60% |
-| unanswerable (4) | 100% | 100% | 100% | 100% | 100% | 100% |
-| update (9) | 89% | 89% | 100% | 100% | 78% | 78% |
-| history (5) | 20% | 20% | 100% | 80% | 20% | 20% |
-| **all** | **83% (62/75)** | **85% (64/75)** | **100% (75/75)** | **93% (70/75)** | **83% (62/75)** | **80% (60/75)** |
-| index v1: s, LLM calls | n/a | 44 s, 0 | 3,140 s, 221 | 3,534 s, 213 | 6,355 s, 439 | 6,863 s, 399 |
-| apply edits v2: s, LLM calls | n/a | 1 s, 0 | 67 s, 9 | 108 s, 9 | 335 s, 25 | 296 s, 12 |
-| retrieval p50 / p95 ms | 187 / 249 | 186 / 274 | 142 / 196 | 149 / 190 | 2,641 / 58,491 | 82 / 128 |
-| avg context sent (chars) | 2,232 | 2,220 | 3,399 | 3,082 | 10,000 | 2,857 |
+| category | graphiti | graphrag | keel-off | keel-off-v3 | keel-on-fixed | keel-on-t1 | keel-on-v3 | keel-on-v3r2 | lightrag | neo4j |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| fact (16) | 88% | 0% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| scoped (16) | 75% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 94% | 100% |
+| stale_source (3) | 67% | 33% | 67% | 67% | 100% | 100% | 100% | 100% | 100% | 33% |
+| temporal (4) | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| conflict (2) | 50% | 0% | 0% | 0% | 100% | 50% | 100% | 100% | 100% | 50% |
+| aggregate (6) | 33% | 17% | 50% | 83% | 100% | 100% | 100% | 83% | 83% | 67% |
+| multi_hop (10) | 0% | 0% | 80% | 80% | 100% | 70% | 100% | 100% | 50% | 60% |
+| unanswerable (4) | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| update (9) | 56% | 22% | 89% | 89% | 100% | 100% | 100% | 100% | 78% | 78% |
+| history (5) | 100% | 0% | 20% | 20% | 100% | 80% | 80% | 60% | 20% | 20% |
+| **all** | **65% (49/75)** | **32% (24/75)** | **83% (62/75)** | **85% (64/75)** | **100% (75/75)** | **93% (70/75)** | **99% (74/75)** | **96% (72/75)** | **83% (62/75)** | **80% (60/75)** |
+| index v1: s, LLM calls | 1,828 s, 745 | 968 s, 439 | n/a | 44 s, 0 | 3,140 s, 221 | 3,534 s, 213 | 1,311 s, 223 | 1,162 s, 222 | 6,355 s, 439 | 6,863 s, 399 |
+| apply edits v2: s, LLM calls | 226 s, 65 | 132 s, 33 | n/a | 1 s, 0 | 67 s, 9 | 108 s, 9 | 49 s, 9 | 61 s, 9 | 335 s, 25 | 296 s, 12 |
+| retrieval p50 / p95 ms | 120 / 209 | 4,556 / 343,365 | 187 / 249 | 186 / 274 | 142 / 196 | 149 / 190 | 139 / 189 | 221 / 267 | 2,641 / 58,491 | 82 / 128 |
+| avg context sent (chars) | 5,640 | 8,678 | 2,232 | 2,220 | 3,399 | 3,082 | 3,625 | 3,828 | 10,000 | 2,857 |
 
 #### blind (data-blind/): 70 questions
 
-Answers pending (contexts and ingest costs are saved for `keel-off-v3`, `keel-on-v3`, `neo4j`).
+| category | keel-off-v3 | keel-on-v3 | keel-on-v3r2 | lightrag | neo4j |
+| --- | --- | --- | --- | --- | --- |
+| fact (12) | 100% | 100% | 100% | 100% | 100% |
+| scoped (16) | 100% | 100% | 100% | 100% | 100% |
+| stale_source (3) | 33% | 100% | 100% | 67% | 33% |
+| temporal (4) | 100% | 100% | 100% | 75% | 100% |
+| conflict (2) | 50% | 100% | 100% | 50% | 100% |
+| aggregate (6) | 100% | 100% | 100% | 83% | 83% |
+| multi_hop (10) | 10% | 30% | 30% | 50% | 30% |
+| unanswerable (4) | 100% | 100% | 100% | 100% | 100% |
+| update (8) | 75% | 75% | 75% | 75% | 88% |
+| history (5) | 20% | 40% | 40% | 0% | 20% |
+| **all** | **74% (52/70)** | **83% (58/70)** | **83% (58/70)** | **77% (54/70)** | **79% (55/70)** |
+| index v1: s, LLM calls | 88 s, 0 | 1,302 s, 209 | 30,244 s, 211 | 1,594 s, 413 | 914 s, 400 |
+| apply edits v2: s, LLM calls | 1 s, 0 | 61 s, 8 | 60 s, 8 | 126 s, 16 | 34 s, 10 |
+| retrieval p50 / p95 ms | 205 / 519 | 146 / 192 | 144 / 196 | 2,032 / 5,327 | 29 / 112 |
+| avg context sent (chars) | 2,059 | 3,033 | 3,015 | 10,000 | 2,876 |
 
 <!-- results:end -->
 
 The full analysis, with charts (accuracy by category, accuracy vs indexing cost, update cost, latency, context size,
 a per-question pass/fail matrix and a failure taxonomy per system), is in **[ANALYSIS.md](ANALYSIS.md)**. Every
 context is in `results*/contexts/*.jsonl` and every answer in `results*/answers/*.jsonl`.
+
+## 💰 Indexing cost: Keel compiler vs Neo4j GraphRAG
+
+Tokens are metered by each system's own counter (Keel's run meter, the shared proxy for Neo4j), same model
+(`nemotron-3-ultra-550b-a55b`), same local embedder. Neither system makes a model call at query time.
+
+| | Keel compiler (`keel-on-v3`) | Neo4j GraphRAG (`neo4j`) | ratio |
+| --- | --- | --- | --- |
+| build, large (199 docs): tokens in / out | 264k / 54k | 916k / 115k | **3.2x fewer** |
+| build, blind (197 docs): tokens in / out | 238k / 44k | 920k / 110k | **3.7x fewer** |
+| apply edits, large: tokens in / out | 12.3k / 2.3k | 29.2k / 6.7k | 2.5x fewer |
+| apply edits, blind: tokens in / out | 9.4k / 2.1k | 24.1k / 4.8k | 2.5x fewer |
+| build per 1,000 docs at $3 / $15 per M tokens | ~$7–8 | ~$22–23 | |
+| build per 1,000 docs at $0.20 / $0.60 per M tokens | ~$0.40 | ~$1.50 | |
+
+Why: Keel compiles tables without a model, skips boilerplate sections, batches only claim-bearing sections, and
+recompiles only the sections an edit changed; the Neo4j pipeline extracts every chunk and has no incremental mode
+(an edited document is deleted and re-extracted). Wall-clock times are in the tables above but are noisy: every
+system shared one rate-limited API.
 
 ## 🧭 Read the numbers honestly
 
@@ -197,6 +232,10 @@ context is in `results*/contexts/*.jsonl` and every answer in `results*/answers/
   exactly what it retrieved, but outsiders cannot re-run its indexing. Keel's `keel-on` mode also reads the
   audience and the "as of" date from the question with a few rules before retrieving; the baselines have no such
   parameters. Treat its numbers with all of that in mind, and prefer the blind set.
+- **GraphRAG's low large-set score is a configuration effect, not a crash.** With default local-search settings its
+  context is filled by the same few community reports for almost every question; under the shared 10,000-character
+  cap they push out the entity and text-unit sections that hold the facts. A tuned context budget would likely score
+  higher. Submissions with better settings are welcome as a separate run name.
 - **Latency** includes any model calls a system makes at query time, through a rate-limited API with retries.
 - **LLM extraction varies run to run,** which is why repeated runs are listed.
 
