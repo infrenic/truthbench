@@ -2,13 +2,16 @@
 # Fairness gate before reporting: no system may lose points to infrastructure.
 # Re-asks every ERROR answer (up to 4 rounds), then prints per set and system: questions, empty contexts, remaining
 # ERROR answers. Exits 1 if any ERROR is left. Uses the same NVIDIA_BASE_URL / TB_MODEL as answer.ts.
+# The *-kimi sets were answered with Kimi K3.1 on Amazon Bedrock: they are checked but never re-asked here, because
+# re-asking with the default model would mix two answer models in one set.
 cd "$(dirname "$0")"
 errs() { cat results${1:+-$1}/answers/*.jsonl 2>/dev/null | grep -c '"answer":"ERROR'; }
 status=0
-for SET in "" large blind; do
+for SET in "" large blind blind-kimi blind44-kimi; do
   [ -d "results${SET:+-$SET}/contexts" ] || continue
   export TB_SET=$SET
   for round in 1 2 3 4; do
+    case $SET in *-kimi) break ;; esac
     [ "$(errs $SET)" = 0 ] && break
     echo "[${SET:-small}] round $round: re-asking $(errs $SET) ERROR answers"
     TB_RESCORE=1 node answer.ts > /dev/null || true

@@ -40,10 +40,22 @@ const files = (dir: string, ext: string) => (existsSync(dir) ? readdirSync(dir).
 
 /* ------------------------------------------------------------------ load */
 
+// Result sets whose data directory is not data-<set>, and the label shown for each set.
+// blind-kimi and blind44-kimi were indexed and answered with Kimi K3.1 (Amazon Bedrock) instead of Nemotron.
+const DATA_DIR: Record<string, string> = { "blind-kimi": "data-blind", "blind44-kimi": "data-blind44" };
+const LABELS: Record<string, string> = {
+  small: "small (data/), Nemotron",
+  large: "large (data-large/), Nemotron",
+  blind: "blind (data-blind/, seed 90210), Nemotron",
+  "blind-kimi": "blind, Kimi K3.1 (data-blind/, seed 90210)",
+  "blind44-kimi": "blind seed 44, Kimi K3.1, Keel only (data-blind44/)",
+};
+const ORDER = ["small", "large", "blind", "blind-kimi", "blind44-kimi"];
+
 function load(set: string): SetData | null {
   const suffix = set === "small" ? "" : `-${set}`;
   const res = join(HERE, `results${suffix}`);
-  const qf = join(HERE, `data${suffix}`, "questions.json");
+  const qf = join(HERE, DATA_DIR[set] ?? `data${suffix}`, "questions.json");
   if (!existsSync(qf)) return null;
   const { questions, company } = JSON.parse(readFileSync(qf, "utf8")) as { questions: Q[]; company?: string };
   const byKey = new Map(questions.map((q) => [key(q), q]));
@@ -68,14 +80,14 @@ function load(set: string): SetData | null {
     const ingest = existsSync(inf) ? (JSON.parse(readFileSync(inf, "utf8")) as Sys["ingest"]) : null;
     return { name, answers, contexts, ingest, storedDisagree };
   });
-  const label = { small: "small (data/)", large: "large (data-large/)", blind: "blind (data-blind/)" }[set] ?? set;
+  const label = LABELS[set] ?? set;
   return { set, label: company ? `${label}` : label, questions, cats: [...new Set(questions.map((q) => q.category))], systems };
 }
 
 const sets = readdirSync(HERE)
-  .filter((d) => /^results(-[a-z0-9]+)?$/.test(d))
+  .filter((d) => /^results(-[a-z0-9]+)*$/.test(d))
   .map((d) => (d === "results" ? "small" : d.slice("results-".length)))
-  .sort((a, b) => ["small", "large", "blind"].indexOf(a) - ["small", "large", "blind"].indexOf(b))
+  .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99))
   .map(load)
   .filter((x): x is SetData => !!x);
 
@@ -342,6 +354,7 @@ for (const d of sets) {
       s.contexts && !s.answers ? "contexts only: not answered yet" : "",
       s.storedDisagree ? `${s.storedDisagree} stored verdict(s) differ from the re-score` : "",
       v2?.method ? `v2 = ${v2.method}` : "",
+      s.name === "neo4j-k15" ? "same index as neo4j, queried with top_k=15: no indexing cost of its own" : "",
       s.name.startsWith("keel") ? "closed source: contexts/answers re-checkable, indexing not reproducible" : "",
     ].filter(Boolean);
     md += `| ${s.name} | ${a ? `**${fmtPct(a)}**` : "n/a"} | ${v1 ? `${fmtNum(secs(v1))} s, ${fmtNum(v1.llmCalls)}${tok(v1)}` : "n/a"} | ${v2 ? `${fmtNum(secs(v2))} s, ${fmtNum(v2.llmCalls)}` : "n/a"} | ${lat.length ? `${fmtNum(pctl(lat, 0.5))} / ${fmtNum(pctl(lat, 0.95))}` : "n/a"} | ${fmtNum(ctxRaw(s))} → ${fmtNum(ctxSent(s))} | ${notes.join("; ")} |\n`;

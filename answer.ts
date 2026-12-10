@@ -16,7 +16,9 @@ const SET = process.env.TB_SET ? `-${process.env.TB_SET}` : "";
 const RES = join(HERE, `results${SET}`);
 const CONTEXT_CHARS = Number(process.env.TB_CONTEXT_CHARS ?? 10_000);
 type Q = { id: string; phase: string; category: string; q: string; gold: string[]; anyOf?: string[][]; forbid?: string[] };
-const { questions, today, company } = JSON.parse(readFileSync(join(HERE, `data${SET}/questions.json`), "utf8")) as { questions: Q[]; today: string; company?: string };
+// TB_DATA: the data directory when it is not data<-set> (results-blind-kimi answers data-blind, see analyze.ts)
+const DATA = process.env.TB_DATA ?? `data${SET}`;
+const { questions, today, company } = JSON.parse(readFileSync(join(HERE, DATA, "questions.json"), "utf8")) as { questions: Q[]; today: string; company?: string };
 const byId = new Map(questions.map((q) => [`${q.phase}:${q.id}`, q]));
 
 const SYSTEM = (t: string) =>
@@ -100,7 +102,7 @@ const ingest = (s: string) => {
   const f = join(RES, "ingest", `${s}.json`);
   return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Record<string, { ms: number; llmCalls?: number }>) : null;
 };
-let md = `# TruthBench results\n\nAnswer model for every system: \`${MODEL}\` (thinking off, temperature 0), same prompt, context capped at ${CONTEXT_CHARS} characters. Scoring is deterministic against gold values (results/answers/*.jsonl has every answer).\n\n`;
+let md = `# TruthBench results\n\nAnswer model for every system: \`${MODEL}\` (${process.env.TB_MODEL_NOTE ?? "thinking off, temperature 0"}), same prompt, context capped at ${CONTEXT_CHARS} characters. Scoring is deterministic against gold values (results/answers/*.jsonl has every answer).\n\n`;
 md += `| Category | ${names.join(" | ")} |\n| --- | ${names.map(() => "---").join(" | ")} |\n`;
 for (const c of cats) md += `| ${c} | ${names.map((n) => pct(all[n].byCat[c])).join(" | ")} |\n`;
 md += `| **all** | ${names.map((n) => `**${pct(all[n].total)}**`).join(" | ")} |\n`;

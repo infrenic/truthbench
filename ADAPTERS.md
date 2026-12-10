@@ -6,6 +6,8 @@ retrieved context into an answer with the same model and prompt as every other s
 
 `<set>` below is the value of `TB_SET`: empty for the small set (`data/`, `results/`), or `large`, `blind`
 (`data-large/`, `results-large/`, ...). `<system>` is any file-name-safe name, e.g. `mysystem` or `mysystem-hybrid`.
+A results set may reuse another set's data: `results-blind-kimi/` answers `data-blind/` (`TB_DATA=data-blind` for
+`answer.ts`, `DATA_DIR` in `analyze.ts`); it exists to keep runs with a different model apart.
 
 ## 1. What your adapter must do
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="541" height="176" viewBox="0 0 541 176" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Retrieval latency per question — blind seed 44, Kimi K3.1, Keel only (data-blind44/)">
+<title>Retrieval latency per question — blind seed 44, Kimi K3.1, Keel only (data-blind44/)</title>
+<rect width="541" height="176" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#222">Retrieval latency per question — blind seed 44, Kimi K3.1, Keel only (data-blind44/)</text>
+<line x1="131.0" x2="131.0" y1="54" y2="96" stroke="#e6e6e6"/><text x="131.0" y="112.0" fill="#333" text-anchor="middle" font-size="11">100</text><line x1="451.0" x2="451.0" y1="54" y2="96" stroke="#e6e6e6"/><text x="451.0" y="112.0" fill="#333" text-anchor="middle" font-size="11">1,000</text><text x="291.0" y="130.0" fill="#333" text-anchor="middle" font-size="12">milliseconds (log scale)</text><rect x="131" y="60" width="229.1" height="12" fill="#88CCEE"><title>keel-on-5d4d2fe · p50: 520</title></rect><text x="364.1" y="71.0" font-size="11" fill="#444">520</text><rect x="131" y="73" width="243.6" height="12" fill="#332288"><title>keel-on-5d4d2fe · p95: 577</title></rect><text x="378.6" y="84.0" font-size="11" fill="#444">577</text><text x="123.0" y="78.0" fill="#333" text-anchor="end">keel-on-5d4d2fe</text>
+<rect x="131.0" y="136.0" width="14" height="14" rx="2" fill="#88CCEE"/><text x="151.0" y="148.0" fill="#333" >p50</text>
+<rect x="193.2" y="136.0" width="14" height="14" rx="2" fill="#332288"/><text x="213.2" y="148.0" fill="#333" >p95</text>
+</svg>

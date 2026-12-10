@@ -49,6 +49,9 @@ judge.
 - 💸 **Cost next to accuracy:** indexing time, LLM calls and the cost of absorbing an edit are reported for every system.
 - 🔁 **Reproducible:** datasets regenerate byte for byte; every retrieved context and every answer is committed.
 - 🧩 **Bring your own system:** write one JSON line per question ([ADAPTERS.md](ADAPTERS.md)) and you are on the board.
+- 🔄 **Latest run, one model throughout:** on the blind set every system was indexed and answered with Kimi K3.1 on
+  Amazon Bedrock ([results below](#same-model-for-indexing-and-answering-kimi-k31-blind-set)); the earlier
+  Nemotron runs are kept as they were.
 
 ## 🔍 What it measures
 
@@ -82,6 +85,7 @@ table in the generator, so it is exact. The companies, people and numbers are fi
 | small | `gen.ts` → `data/` | Lumora (cloud file storage) | 29 / 4 | 44 |
 | large | `gen-large.ts` → `data-large/` | Lumora, ~8x larger, hard distractors | 199 / 6 | 75 |
 | blind | `gen-blind.ts` → `data-blind/` | Nimbra (business phone platform), every name and value drawn from a seed | 197 / 5 | 70 |
+| blind, seed 44 | `TB_SEED=44 TB_OUT=data-blind44 node gen-blind.ts` → `data-blind44/` | same generator, different seed: different names and values | 197 / 5 | 70 |
 
 The **blind** set is the held-out one: different company, different attributes, different sentence patterns, and a
 seed (`TB_SEED`, default 90210) you can change to get a fresh corpus nobody has seen. The small and large sets were
@@ -118,8 +122,10 @@ one `anyOf` group must appear in full (alternative phrasings, used for conflicts
 - **Documented settings.** Each baseline's settings are in its `run.py` docstring (retrieval mode, chunking, update
   path). Defaults are used unless the docstring says otherwise.
 
-Published runs used `TB_MODEL=nvidia/nemotron-3-ultra-550b-a55b` (NVIDIA API, thinking off, temperature 0) for
-answering; see the header of each `results*/report.md`.
+The `results/`, `results-large/` and `results-blind/` runs used `TB_MODEL=nvidia/nemotron-3-ultra-550b-a55b` (NVIDIA
+API, thinking off, temperature 0) for answering. The `results-blind-kimi/` and `results-blind44-kimi/` runs used Kimi
+K3.1 on Amazon Bedrock for both indexing and answering (details below). The header of each `results*/report.md`
+names its answer model.
 
 ## 📊 Results
 
@@ -127,13 +133,67 @@ Systems: `lightrag` (LightRAG 1.5.x, `mix` mode), `graphrag` (Microsoft GraphRAG
 (Graphiti temporal knowledge graph on FalkorDB), `neo4j` (official `neo4j-graphrag`: `SimpleKGPipeline` with an
 extracted schema + `HybridCypherRetriever`), and `keel-*` (Keel, a closed-source system; see the caveats).
 Keel run names: `keel-off` = passage retrieval with no LLM at index time; `keel-on` = its LLM knowledge-compiler mode;
-`-t1/-t2/-t3` = repeated runs of the same build; `-v3`, `-fixed` = later builds. Each run is listed separately rather
-than picking the best.
+`-t1/-t2/-t3` = repeated runs of the same build; `-v3`, `-fixed` = later builds; `keel-on-<commit>` = the compiler
+mode at that Keel commit. `neo4j-k15` = the same Neo4j index queried with `top_k=15` instead of 6. Each run is listed
+separately rather than picking the best.
+
+### Same model for indexing and answering: Kimi K3.1 (blind set)
+
+In these runs every system built its index with Kimi K3.1 (`us.moonshotai.kimi-k3.1` on Amazon Bedrock, through
+`baselines/proxy.py` with `TB_BACKEND=bedrock`) and every context was answered by the same model with the same prompt
+and the same 10,000-character context cap. No temperature is set (model default) and reasoning output is discarded;
+only the final answer text is scored. Embeddings are the shared local `bge-small-en-v1.5`, as before.
+
+**Seed 90210** (`data-blind/`, the published blind set; `results-blind-kimi/`), one run per system:
+
+| category | keel-on-375b4c3 | keel-on-d1497e1 | lightrag | neo4j-k15 | neo4j |
+| --- | --- | --- | --- | --- | --- |
+| fact (12) | 100% | 100% | 100% | 100% | 100% |
+| scoped (16) | 100% | 100% | 100% | 100% | 100% |
+| stale_source (3) | 100% | 100% | 67% | 67% | 67% |
+| temporal (4) | 100% | 100% | 100% | 100% | 100% |
+| conflict (2) | 100% | 100% | 100% | 100% | 100% |
+| aggregate (6) | 100% | 100% | 100% | 100% | 100% |
+| multi_hop (10) | 100% | 70% | 80% | 60% | 10% |
+| unanswerable (4) | 100% | 100% | 100% | 100% | 100% |
+| update (8) | 88% | 75% | 88% | 88% | 75% |
+| history (5) | 100% | 100% | 20% | 20% | 20% |
+| **all** | **99% (69/70)** | **93% (65/70)** | **89% (62/70)** | **86% (60/70)** | **77% (54/70)** |
+| index v1: LLM calls | 212 | 207 | 421 | (shares neo4j's index) | 394 |
+| apply edits v2: LLM calls | 8 | 8 | 17 | (shares neo4j's index) | 10 |
+
+**Seed 44** (`data-blind44/`, `results-blind44-kimi/`), Keel only: `keel-on-5d4d2fe` answered 100% (70/70), every
+category 100%, with 212 LLM calls to index and 8 to apply the edits.
+
+What these runs do and do not show:
+
+- **Competitors were run on seed 90210 only.** Seed 44 has a single Keel run and no baseline, so it is a check that
+  Keel's result holds on a corpus with different names and values, not a comparison.
+- **The 99% on seed 90210 is Keel commit `375b4c3`.** The code deployed now is commit `5d4d2fe`; it was run on seed 44
+  only (100%), not on seed 90210. `d1497e1` is an earlier build on the same set (93%) and is listed too.
+- **One run per system.** LLM extraction varies run to run (see the repeated Nemotron runs below), so small
+  differences between systems should not be over-read.
+- **Where the systems differ:** the remaining questions are `multi_hop` (three documents chained), `history` (the value
+  before an edit) and a few `update` and `stale_source` questions. The per-question lists are in
+  [ANALYSIS.md](ANALYSIS.md#blind-kimi).
+- **Token counts are not compared here.** For these runs the input-token counts reported by the Bedrock endpoint look
+  incomplete and the output counts include reasoning tokens, so the ingest files keep them under `endpointTokens` for
+  reference only. LLM calls and wall time are reported as measured; wall time is noisy because every system shared
+  one rate-limited endpoint.
+- The Keel caveats below (closed source, built by the authors of this benchmark) apply to these runs as well.
+
+To reproduce a baseline run: start the proxy with `NVIDIA_API_KEY=unused TB_BACKEND=bedrock
+TB_BEDROCK_MODEL=us.moonshotai.kimi-k3.1` (AWS credentials in the environment); run the adapter with
+`TB_SET=blind TB_MODEL=kimi-k3.1 NVIDIA_BASE_URL=http://127.0.0.1:8899/v1 NVIDIA_API_KEY=unused`; copy its
+`contexts/` and `ingest/` files into `results-blind-kimi/`; then answer with the same `NVIDIA_*` and `TB_MODEL`
+variables and `TB_SET=blind-kimi TB_DATA=data-blind node answer.ts <system>`.
+
+The tables generated from every results set, including these two, follow.
 
 <!-- results:start -->
 <!-- generated by node analyze.ts from results*/ — do not edit by hand -->
 
-#### small (data/): 44 questions
+#### small (data/), Nemotron: 44 questions
 
 | category | graphiti | graphrag | keel-off | keel-on-t1 | keel-on-t2 | keel-on-t3 | lightrag | neo4j |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -154,7 +214,7 @@ than picking the best.
 | retrieval p50 / p95 ms | 137 / 233 | 7,735 / 36,144 | 146 / 180 | 142 / 179 | 146 / 216 | 126 / 146 | 2,659 / 8,227 | 27 / 65 |
 | avg context sent (chars) | 3,748 | 10,000 | 2,550 | 2,932 | 2,976 | 2,935 | 10,000 | 2,580 |
 
-#### large (data-large/): 75 questions
+#### large (data-large/), Nemotron: 75 questions
 
 | category | graphiti | graphrag | keel-off | keel-off-v3 | keel-on-fixed | keel-on-t1 | keel-on-v3 | keel-on-v3r2 | lightrag | neo4j |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -174,7 +234,7 @@ than picking the best.
 | retrieval p50 / p95 ms | 120 / 209 | 4,556 / 343,365 | 187 / 249 | 186 / 274 | 142 / 196 | 149 / 190 | 139 / 189 | 221 / 267 | 2,641 / 58,491 | 82 / 128 |
 | avg context sent (chars) | 5,640 | 8,678 | 2,232 | 2,220 | 3,399 | 3,082 | 3,625 | 3,828 | 10,000 | 2,857 |
 
-#### blind (data-blind/): 70 questions
+#### blind (data-blind/, seed 90210), Nemotron: 70 questions
 
 | category | keel-off-v3 | keel-on-v3 | keel-on-v3r2 | lightrag | neo4j |
 | --- | --- | --- | --- | --- | --- |
@@ -193,6 +253,46 @@ than picking the best.
 | apply edits v2: s, LLM calls | 1 s, 0 | 61 s, 8 | 60 s, 8 | 126 s, 16 | 34 s, 10 |
 | retrieval p50 / p95 ms | 205 / 519 | 146 / 192 | 144 / 196 | 2,032 / 5,327 | 29 / 112 |
 | avg context sent (chars) | 2,059 | 3,033 | 3,015 | 10,000 | 2,876 |
+
+#### blind, Kimi K3.1 (data-blind/, seed 90210): 70 questions
+
+| category | keel-on-375b4c3 | keel-on-d1497e1 | lightrag | neo4j | neo4j-k15 |
+| --- | --- | --- | --- | --- | --- |
+| fact (12) | 100% | 100% | 100% | 100% | 100% |
+| scoped (16) | 100% | 100% | 100% | 100% | 100% |
+| stale_source (3) | 100% | 100% | 67% | 67% | 67% |
+| temporal (4) | 100% | 100% | 100% | 100% | 100% |
+| conflict (2) | 100% | 100% | 100% | 100% | 100% |
+| aggregate (6) | 100% | 100% | 100% | 100% | 100% |
+| multi_hop (10) | 100% | 70% | 80% | 10% | 60% |
+| unanswerable (4) | 100% | 100% | 100% | 100% | 100% |
+| update (8) | 88% | 75% | 88% | 75% | 88% |
+| history (5) | 100% | 100% | 20% | 20% | 20% |
+| **all** | **99% (69/70)** | **93% (65/70)** | **89% (62/70)** | **77% (54/70)** | **86% (60/70)** |
+| index v1: s, LLM calls | 1,448 s, 212 | 1,443 s, 207 | 925 s, 421 | 567 s, 394 | n/a |
+| apply edits v2: s, LLM calls | 82 s, 8 | 83 s, 8 | 117 s, 17 | 31 s, 10 | n/a |
+| retrieval p50 / p95 ms | 523 / 589 | 523 / 590 | 2,080 / 2,681 | 54 / 104 | 47 / 93 |
+| avg context sent (chars) | 3,227 | 3,245 | 10,000 | 2,355 | 4,929 |
+
+#### blind seed 44, Kimi K3.1, Keel only (data-blind44/): 70 questions
+
+| category | keel-on-5d4d2fe |
+| --- | --- |
+| fact (12) | 100% |
+| scoped (16) | 100% |
+| stale_source (3) | 100% |
+| temporal (4) | 100% |
+| conflict (2) | 100% |
+| aggregate (6) | 100% |
+| multi_hop (10) | 100% |
+| unanswerable (4) | 100% |
+| update (8) | 100% |
+| history (5) | 100% |
+| **all** | **100% (70/70)** |
+| index v1: s, LLM calls | 1,337 s, 212 |
+| apply edits v2: s, LLM calls | 82 s, 8 |
+| retrieval p50 / p95 ms | 520 / 577 |
+| avg context sent (chars) | 3,331 |
 
 <!-- results:end -->
 
@@ -284,12 +384,14 @@ indexing and applying the edits cost. The exact format is in **[ADAPTERS.md](ADA
 ```
 gen.ts, gen-large.ts, gen-blind.ts   dataset generators (seeded, no LLM)
 data/, data-large/, data-blind/      corpus/v1, corpus/v2 (edited docs), questions.json (with gold)
+data-blind44/                        the blind generator with TB_SEED=44
 answer.ts                            shared answerer: same model + prompt + context cap for every system
 score.ts                             deterministic scorer
 llm.ts                               OpenAI-compatible chat client with retry and a concurrency limit
 analyze.ts                           analytics: ANALYSIS.md, charts/*.svg, README results block
 baselines/                           lightrag, graphrag, graphiti, neo4j adapters + the shared model proxy
 results*/                            contexts/, answers/, ingest/, report.md, summary.json per set
+results-blind-kimi/, -blind44-kimi/  blind runs indexed and answered with Kimi K3.1 (seed 90210, seed 44)
 ```
 
 ## 📝 Cite

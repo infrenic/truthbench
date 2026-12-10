@@ -10,9 +10,12 @@ nodes are deleted, entities no chunk mentions any more are removed, and the new 
 
 Retrieval: HybridCypherRetriever (vector + full text over chunks) with a graph-expansion query that returns each
 chunk's text plus the relationships of the entities extracted from it, the standard GraphRAG retriever pattern.
-All model calls go through ../proxy.py (the shared NVIDIA model, retries and token counters).
+All model calls go through ../proxy.py (the shared model, retries and token counters; TB_MODEL names it).
 
-Writes ../../results{-SET}/contexts/neo4j.jsonl and ../../results{-SET}/ingest/neo4j.json.
+Variant neo4j-k15: the same graph and retriever queried with top_k=15 instead of 6 (more passages, no re-indexing),
+written alongside; it has no ingest file of its own because it shares this index.
+
+Writes ../../results{-SET}/contexts/neo4j.jsonl, contexts/neo4j-k15.jsonl and ../../results{-SET}/ingest/neo4j.json.
 Usage: TB_SET=large uv run python run.py
 """
 import asyncio
@@ -73,7 +76,7 @@ async def main():
     driver.execute_query("MATCH (n) DETACH DELETE n")
     for idx in ("chunk_vector", "chunk_fulltext"):
         driver.execute_query(f"DROP INDEX {idx} IF EXISTS")
-    llm = OpenAILLM(model_name="nemotron", base_url=f"{PROXY}/v1", api_key="unused", model_params={"temperature": 0, "max_tokens": 8000})
+    llm = OpenAILLM(model_name=os.environ.get("TB_MODEL", "nemotron"), base_url=f"{PROXY}/v1", api_key="unused", model_params={"temperature": 0, "max_tokens": 8000})
     embedder = OpenAIEmbeddings(model="bge-small", base_url=f"{PROXY}/v1", api_key="unused")
     pipeline = SimpleKGPipeline(
         llm=llm,
@@ -102,7 +105,7 @@ async def main():
         driver.execute_query("MATCH (d:Document {path: $p}) OPTIONAL MATCH (c:Chunk)-[:FROM_DOCUMENT]->(d) DETACH DELETE c, d", p=name)
         driver.execute_query("MATCH (e) WHERE NOT e:Chunk AND NOT e:Document AND NOT (e)-[:FROM_CHUNK]->() DETACH DELETE e")
 
-    out, ingest = [], {}
+    out, out15, ingest = [], [], {}
 
     def contexts(phase):
         retriever = HybridCypherRetriever(driver, "chunk_vector", "chunk_fulltext", RETRIEVAL_QUERY, embedder, result_formatter=as_item)
@@ -110,6 +113,9 @@ async def main():
             t0 = time.perf_counter()
             res = retriever.search(query_text=q["q"], top_k=6)
             out.append({"id": q["id"], "phase": phase, "context": fmt(res.items), "ms": round((time.perf_counter() - t0) * 1000)})
+            t0 = time.perf_counter()  # TB variant: same graph, wider retrieval (no re-indexing)
+            res = retriever.search(query_text=q["q"], top_k=15)
+            out15.append({"id": q["id"], "phase": phase, "context": fmt(res.items), "ms": round((time.perf_counter() - t0) * 1000)})
 
     proxy_stats(reset=True)
     t0 = time.time()
@@ -136,6 +142,7 @@ async def main():
     (RES_DIR / "contexts").mkdir(parents=True, exist_ok=True)
     (RES_DIR / "ingest").mkdir(parents=True, exist_ok=True)
     (RES_DIR / "contexts/neo4j.jsonl").write_text("".join(json.dumps(r) + "\n" for r in out))
+    (RES_DIR / "contexts/neo4j-k15.jsonl").write_text("".join(json.dumps(r) + "\n" for r in out15))
     (RES_DIR / "ingest/neo4j.json").write_text(json.dumps(ingest, indent=2))
     print("done", len(out), "contexts", "failed docs:", errors[:5], flush=True)
     driver.close()

@@ -2,13 +2,13 @@
   TruthBench "blind": the same kinds of truth problems as gen-large.ts, for a different company (Nimbra, a business
   phone platform) with different attributes, different sentence patterns and every name and value drawn from a seed,
   so no system can have been tuned on it. Deterministic, no LLM.
-  Output: data-blind/corpus/{v1,v2}/*.md, data-blind/questions.json
-  Usage: TB_SEED=<n> node gen-blind.ts
+  Output: data-blind/corpus/{v1,v2}/*.md, data-blind/questions.json (TB_OUT=<dir> writes elsewhere)
+  Usage: TB_SEED=<n> node gen-blind.ts   (data-blind44/ is TB_SEED=44 TB_OUT=data-blind44 node gen-blind.ts)
 */
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const OUT = join(import.meta.dirname, "data-blind");
+const OUT = join(import.meta.dirname, process.env.TB_OUT ?? "data-blind");
 let seed = Number(process.env.TB_SEED ?? 90210);
 const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
 const int = (a: number, b: number) => a + Math.floor(rand() * (b - a + 1));

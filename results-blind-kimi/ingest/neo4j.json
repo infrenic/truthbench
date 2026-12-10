@@ -1,0 +1,22 @@
+{
+  "v1": {
+    "ms": 567478,
+    "llmCalls": 394,
+    "failedDocs": 0,
+    "endpointTokens": {
+      "in": 2758,
+      "out": 514048,
+      "note": "token counts as reported by the Amazon Bedrock endpoint for Kimi K3.1: input counts look incomplete and output counts include reasoning tokens, so they are kept here for reference and not compared"
+    }
+  },
+  "v2": {
+    "ms": 31334,
+    "llmCalls": 10,
+    "failedDocs": 0,
+    "endpointTokens": {
+      "in": 70,
+      "out": 20182,
+      "note": "token counts as reported by the Amazon Bedrock endpoint for Kimi K3.1: input counts look incomplete and output counts include reasoning tokens, so they are kept here for reference and not compared"
+    }
+  }
+}

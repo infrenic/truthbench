@@ -1,0 +1,26 @@
+{
+  "v1": {
+    "ms": 1447507,
+    "llmCalls": 212,
+    "endpointTokens": {
+      "in": 2906,
+      "out": 229191,
+      "note": "token counts as reported by the Amazon Bedrock endpoint for Kimi K3.1: input counts look incomplete and output counts include reasoning tokens, so they are kept here for reference and not compared"
+    }
+  },
+  "v2": {
+    "ms": 82268,
+    "llmCalls": 8,
+    "endpointTokens": {
+      "in": 56,
+      "out": 14966,
+      "note": "token counts as reported by the Amazon Bedrock endpoint for Kimi K3.1: input counts look incomplete and output counts include reasoning tokens, so they are kept here for reference and not compared"
+    }
+  },
+  "query": {
+    "questions": 70,
+    "llmCalls": 0,
+    "tokensIn": 0,
+    "tokensOut": 0
+  }
+}

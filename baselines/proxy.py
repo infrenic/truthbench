@@ -32,7 +32,10 @@ KEY = os.environ.get("NVIDIA_API_KEY") or (Path.home() / ".nvidia_key").read_tex
 CA = os.environ.get("SSL_CERT_FILE", "/etc/ssl/certs/ca-certificates.crt")
 CONCURRENCY = int(os.environ.get("NVIDIA_CONCURRENCY", "4"))
 RETRY = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524, 529}
-# TB_BACKEND=bedrock: every chat call goes to Claude on Amazon Bedrock (Converse API) instead of NVIDIA
+# TB_BACKEND=bedrock: every chat call goes to a model on Amazon Bedrock (Converse API) instead of NVIDIA: Claude by
+# default, or e.g. TB_BEDROCK_MODEL=us.moonshotai.kimi-k3.1 (the blind-kimi runs). No temperature is sent (model
+# default). For non-Anthropic models no effort is sent and maxTokens is at least TB_BEDROCK_MIN_MAX_TOKENS.
+# Reasoning blocks and <think> tags are dropped, so only the final text is returned.
 BACKEND = os.environ.get("TB_BACKEND", "nvidia")
 BEDROCK_MODEL = os.environ.get("TB_BEDROCK_MODEL", "us.anthropic.claude-haiku-5-5")
 BEDROCK_EFFORT = os.environ.get("TB_BEDROCK_EFFORT", "low")
@@ -75,8 +78,13 @@ def to_converse(messages):
 async def bedrock_chat(payload):
     """One Converse call. Returns (status, openai-style json or error text)."""
     system, msgs = to_converse(payload["messages"])
-    kw = {"modelId": BEDROCK_MODEL, "messages": msgs, "inferenceConfig": {"maxTokens": int(payload.get("max_tokens") or 4000)},
-          "additionalModelRequestFields": {"output_config": {"effort": BEDROCK_EFFORT}}}
+    max_tokens = int(payload.get("max_tokens") or 4000)
+    if "anthropic" not in BEDROCK_MODEL:
+        # reasoning models (Kimi/Grok/etc.) spend output tokens on reasoning before the answer: raise the floor
+        max_tokens = max(max_tokens, int(os.environ.get("TB_BEDROCK_MIN_MAX_TOKENS", "16000")))
+    kw = {"modelId": BEDROCK_MODEL, "messages": msgs, "inferenceConfig": {"maxTokens": max_tokens}}
+    if "anthropic" in BEDROCK_MODEL:  # output_config.effort is Anthropic-only; other models reject it
+        kw["additionalModelRequestFields"] = {"output_config": {"effort": BEDROCK_EFFORT}}
     if system:
         kw["system"] = system
     try:
@@ -87,8 +95,13 @@ async def bedrock_chat(payload):
         if name in ("ThrottlingException", "ServiceUnavailableException", "ModelNotReadyException", "InternalServerException", "ModelErrorException"):
             code = 429 if name == "ThrottlingException" else 503
         return code, str(e)[:500]
+    # only plain text blocks (reasoningContent blocks are dropped); also strip inline <think>/<reasoning> tags
     text = "".join(b.get("text", "") for b in r["output"]["message"]["content"] if "text" in b)
+    text = re.sub(r"<(think|thinking|reasoning)>[\s\S]*?</\1>", "", text).strip()
+    stats["bedrockStops"][r.get("stopReason", "?")] = stats["bedrockStops"].get(r.get("stopReason", "?"), 0) + 1
     u = r.get("usage", {})
+    stats["cacheReadIn"] = stats.get("cacheReadIn", 0) + u.get("cacheReadInputTokens", 0)
+    stats["cacheWriteIn"] = stats.get("cacheWriteIn", 0) + u.get("cacheWriteInputTokens", 0)
     return 200, {"id": "tb", "object": "chat.completion", "model": BEDROCK_MODEL,
                  "choices": [{"index": 0, "message": {"role": "assistant", "content": text}, "finish_reason": "stop" if r.get("stopReason") == "end_turn" else r.get("stopReason")}],
                  "usage": {"prompt_tokens": u.get("inputTokens", 0), "completion_tokens": u.get("outputTokens", 0)}}
@@ -97,7 +110,7 @@ app = FastAPI()
 client = httpx.AsyncClient(verify=CA, timeout=180)
 sem = asyncio.Semaphore(CONCURRENCY)
 embedder = TextEmbedding("BAAI/bge-small-en-v1.5")
-stats = {"calls": 0, "retries": 0, "failed": 0, "tokensIn": 0, "tokensOut": 0, "embeds": 0}
+stats = {"calls": 0, "retries": 0, "failed": 0, "tokensIn": 0, "tokensOut": 0, "embeds": 0, "bedrockStops": {}}
 
 
 def json_part(text: str) -> str:
@@ -242,7 +255,7 @@ async def get_stats(reset: int = 0):
     s = dict(stats)
     if reset:
         for k in stats:
-            stats[k] = 0
+            stats[k] = {} if k == "bedrockStops" else 0
     return s
 
 
