@@ -327,7 +327,7 @@ system shared one rate-limited API.
   set; one answer moves them by 25 to 100 points. Read them as examples, not rates.
 - **Baselines run with documented settings,** mostly library defaults with the shared model. A different retrieval
   mode, a larger answer model, or tuned prompts could change their scores; runs that do are welcome.
-- **Keel is closed-source and was built by the authors of this benchmark.** Its adapter lives in a private
+- **Keel is closed-source and was built by the authors of this benchmark** ([Infrenic](https://infrenic.com/?utm_source=github&utm_medium=referral&utm_campaign=truthbench)). Its adapter lives in a private
   repository. Its contexts, answers and ingest costs are published here, so anyone can re-score them and inspect
   exactly what it retrieved, but outsiders cannot re-run its indexing. Keel's `keel-on` mode also reads the
   audience and the "as of" date from the question with a few rules before retrieving; the baselines have no such
@@ -415,4 +415,4 @@ If you use TruthBench in a paper or a report, please cite it ([CITATION.cff](CIT
 
 ## 📄 License
 
-Apache-2.0, see [LICENSE](LICENSE). Copyright Infrenic.
+Apache-2.0, see [LICENSE](LICENSE). Copyright [Infrenic](https://infrenic.com/?utm_source=github&utm_medium=referral&utm_campaign=truthbench).
