@@ -48,6 +48,8 @@ judge.
 - ⚖️ **Same answerer for everyone:** every system only hands over a context; one model and one prompt answer them all.
 - 💸 **Cost next to accuracy:** indexing time, LLM calls and the cost of absorbing an edit are reported for every system.
 - 🔁 **Reproducible:** datasets regenerate byte for byte; every retrieved context and every answer is committed.
+
+Background reading: [why AI assistants give outdated answers](https://news.infrenic.com/article/why-ai-assistants-give-outdated-answers?utm_source=github&utm_medium=referral&utm_campaign=truthbench) and [what the answering models cost per million tokens](https://news.infrenic.com/article/llm-api-pricing-comparison?utm_source=github&utm_medium=referral&utm_campaign=truthbench).
 - 🧩 **Bring your own system:** write one JSON line per question ([ADAPTERS.md](ADAPTERS.md)) and you are on the board.
 - 🔄 **Latest run, one model throughout:** on the blind set every system was indexed and answered with Kimi K3.1 on
   Amazon Bedrock ([results below](#same-model-for-indexing-and-answering-kimi-k31-blind-set)); the earlier
